@@ -5,6 +5,7 @@ import { AuthProvider } from './auth/AuthContext'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { AppLayout } from './layout/AppLayout'
 import { queryClient } from './lib/queryClient'
+import { ToastProvider } from './components/ToastProvider'
 import { EventsPage } from './features/events/EventsPage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -22,26 +23,28 @@ function Placeholder() {
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
+      <ToastProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
 
-            <Route element={<AppLayout />}>
-              <Route element={<ProtectedRoute />}>
-                <Route index element={<EventsPage />} />
+              <Route element={<AppLayout />}>
+                <Route element={<ProtectedRoute />}>
+                  <Route index element={<EventsPage />} />
 
-                <Route element={<AdminRoute />}>
-                  <Route path="/admin/events" element={<Placeholder />} />
+                  <Route element={<AdminRoute />}>
+                    <Route path="/admin/events" element={<Placeholder />} />
+                  </Route>
                 </Route>
-              </Route>
 
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
-          </Routes>
-        </BrowserRouter>
-      </AuthProvider>
+                <Route path="*" element={<NotFoundPage />} />
+              </Route>
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </ToastProvider>
     </QueryClientProvider>
   )
 }

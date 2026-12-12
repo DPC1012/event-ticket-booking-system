@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
+import type { Event } from '../../api/types'
 import type { EventFilters } from '../../api/events'
 import { ApiError } from '../../api/client'
 import { EmptyState } from '../../components/EmptyState'
 import { ErrorState } from '../../components/ErrorState'
 import { Skeleton } from '../../components/Skeleton'
+import { BookDialog } from './BookDialog'
 import { EventCard } from './EventCard'
 import { SearchFilters } from './SearchFilters'
 import { useEvents } from './useEvents'
@@ -23,6 +25,7 @@ function useDebouncedFilters(filters: EventFilters): EventFilters {
 
 export function EventsPage() {
   const [filters, setFilters] = useState<EventFilters>({})
+  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
   const debouncedFilters = useDebouncedFilters(filters)
   const { data, isPending, isError, error, refetch } = useEvents(debouncedFilters)
 
@@ -76,12 +79,16 @@ export function EventsPage() {
           ) : (
             <div className="grid gap-5 sm:grid-cols-2">
               {events.map((event) => (
-                <EventCard key={event.id} event={event} />
+                <EventCard key={event.id} event={event} onBook={setSelectedEvent} />
               ))}
             </div>
           )}
         </section>
       </div>
+
+      {selectedEvent && (
+        <BookDialog event={selectedEvent} onClose={() => setSelectedEvent(null)} />
+      )}
     </div>
   )
 }
