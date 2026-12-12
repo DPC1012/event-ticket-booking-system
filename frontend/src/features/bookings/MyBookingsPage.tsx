@@ -27,9 +27,7 @@ function BookingCard({ booking, onCancel }: { booking: Booking; onCancel: (booki
   return (
     <article
       aria-labelledby={titleId}
-      className={`flex overflow-hidden rounded-sm border bg-white/70 ${
-        cancelled ? 'border-line opacity-80' : 'border-line'
-      }`}
+      className="relative flex overflow-hidden rounded-sm border border-line bg-white/70"
     >
       <div
         aria-hidden="true"
@@ -45,7 +43,13 @@ function BookingCard({ booking, onCancel }: { booking: Booking; onCancel: (booki
       <div className="flex flex-1 flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone={cancelled ? 'muted' : 'success'}>{cancelled ? 'Cancelled' : 'Confirmed'}</Badge>
+            {cancelled ? (
+              <span className="stamp absolute right-4 top-4 text-xs text-ink/75 sm:right-5 sm:top-5">
+                Cancelled
+              </span>
+            ) : (
+              <Badge tone="success">Confirmed</Badge>
+            )}
             <span className="text-xs text-ink/70">Booked {formatDate(booking.bookedAt)}</span>
           </div>
           <h2 id={titleId} className="mt-2 text-xl">
@@ -56,7 +60,9 @@ function BookingCard({ booking, onCancel }: { booking: Booking; onCancel: (booki
           </p>
           <p className="mt-1 text-sm text-ink/70">
             {booking.tickets === 1 ? '1 ticket' : `${booking.tickets} tickets`} ·{' '}
-            <span className="font-semibold text-ink">{formatMoney(booking.totalPrice)}</span>
+            <span className="font-semibold tabular-nums text-ink">
+              {formatMoney(booking.totalPrice)}
+            </span>
           </p>
           {cancelled && (
             <p className="mt-2 text-sm text-ink/70">Seats returned to the pool.</p>

@@ -96,7 +96,7 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
 
         <div className="flex items-center justify-between rounded-sm bg-midnight/5 px-3 py-2.5">
           <span className="text-sm text-ink/70">Payable now</span>
-          <p aria-live="polite" className="font-display text-lg font-semibold">
+          <p aria-live="polite" className="font-display text-lg font-semibold tabular-nums">
             Total {formatMoney(total)}
           </p>
         </div>

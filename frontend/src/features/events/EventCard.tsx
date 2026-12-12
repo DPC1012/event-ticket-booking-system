@@ -12,6 +12,7 @@ export function EventCard({ event, onBook }: EventCardProps) {
   const started = isStarted(event.dateTime)
   const disabled = soldOut || started
   const actionLabel = soldOut ? 'Sold out' : started ? 'Started' : 'Book seats'
+  const accessibleLabel = soldOut || started ? actionLabel : `Book seats for ${event.name}`
   const titleId = `event-${event.id}-title`
 
   return (
@@ -62,8 +63,12 @@ export function EventCard({ event, onBook }: EventCardProps) {
 
         <div className="mt-auto flex items-end justify-between gap-4 border-t border-dashed border-line pt-3">
           <div>
-            <p className="font-display text-lg font-semibold">{formatMoney(event.ticketPrice)}</p>
-            <p className={`text-sm ${soldOut ? 'font-medium text-[#A3203A]' : 'text-ink/70'}`}>
+            <p className="font-display text-lg font-semibold tabular-nums">
+              {formatMoney(event.ticketPrice)}
+            </p>
+            <p
+              className={`text-sm tabular-nums ${soldOut ? 'font-medium text-[#A3203A]' : 'text-ink/70'}`}
+            >
               {soldOut ? 'Sold out' : `${event.seatsAvailable} seats left`}
             </p>
           </div>
@@ -72,7 +77,7 @@ export function EventCard({ event, onBook }: EventCardProps) {
             variant={disabled ? 'secondary' : 'primary'}
             disabled={disabled}
             onClick={() => onBook?.(event)}
-            aria-label={actionLabel}
+            aria-label={accessibleLabel}
           >
             {actionLabel}
           </Button>

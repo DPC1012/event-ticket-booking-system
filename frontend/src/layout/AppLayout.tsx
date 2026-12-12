@@ -2,7 +2,7 @@ import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 
 function navClass({ isActive }: { isActive: boolean }): string {
-  return `rounded-sm px-2 py-1 text-sm font-medium transition-colors ${
+  return `inline-flex min-h-11 items-center rounded-sm px-2 py-1 text-sm font-medium transition-colors ${
     isActive ? 'bg-paper/15 text-butter' : 'text-paper/85 hover:bg-paper/10 hover:text-paper'
   }`
 }
@@ -48,7 +48,7 @@ export function AppLayout() {
                 <button
                   type="button"
                   onClick={logout}
-                  className="rounded-sm border border-paper/30 px-3 py-1.5 text-sm font-medium text-paper hover:bg-paper/10"
+                  className="inline-flex min-h-11 items-center justify-center rounded-sm border border-paper/30 px-3 py-1.5 text-sm font-medium text-paper hover:bg-paper/10"
                 >
                   Sign out
                 </button>
@@ -57,7 +57,7 @@ export function AppLayout() {
               status === 'anonymous' && (
                 <Link
                   to="/login"
-                  className="rounded-sm border border-paper/30 px-3 py-1.5 text-sm font-medium text-paper hover:bg-paper/10"
+                  className="inline-flex min-h-11 items-center justify-center rounded-sm border border-paper/30 px-3 py-1.5 text-sm font-medium text-paper hover:bg-paper/10"
                 >
                   Sign in
                 </Link>

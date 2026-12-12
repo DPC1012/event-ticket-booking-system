@@ -20,7 +20,7 @@ export function Field({ label, error, hint, id, className = '', ...input }: Fiel
         id={fieldId}
         aria-invalid={error ? true : undefined}
         aria-describedby={error || hint ? messageId : undefined}
-        className={`w-full rounded-sm border border-line bg-white/70 px-3 py-2.5 text-ink placeholder:text-ink/60 focus:border-midnight focus:outline-none ${className}`}
+        className={`w-full rounded-sm border border-line bg-white/70 px-3 py-2.5 text-ink placeholder:text-ink/70 focus:border-midnight ${className}`}
         {...input}
       />
       {hint && !error && (

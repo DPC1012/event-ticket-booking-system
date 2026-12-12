@@ -67,7 +67,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={() => dismiss(toast.id)}
-                className="text-xs font-semibold underline"
+                className="inline-flex min-h-11 shrink-0 items-center px-2 text-xs font-semibold underline"
               >
                 Dismiss
               </button>

@@ -125,7 +125,7 @@ describe('EventsPage', () => {
 
     renderDashboard()
 
-    const book = await screen.findByRole('button', { name: 'Book seats' })
+    const book = await screen.findByRole('button', { name: 'Book seats for Summer Night' })
     book.focus()
     await browser.keyboard('{Enter}')
 

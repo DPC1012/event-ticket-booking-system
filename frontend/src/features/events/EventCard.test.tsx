@@ -53,7 +53,7 @@ describe('EventCard', () => {
     const onBook = vi.fn()
     render(<EventCard event={baseEvent} onBook={onBook} />)
 
-    await browser.click(screen.getByRole('button', { name: 'Book seats' }))
+    await browser.click(screen.getByRole('button', { name: 'Book seats for Summer Night' }))
 
     expect(onBook).toHaveBeenCalledWith(baseEvent)
   })
