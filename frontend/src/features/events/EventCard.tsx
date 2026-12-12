@@ -57,7 +57,11 @@ export function EventCard({ event, onBook }: EventCardProps) {
             <p
               className={`text-sm tabular-nums ${soldOut ? 'font-medium text-[#A3203A]' : 'text-ink/70'}`}
             >
-              {soldOut ? 'Sold out' : `${event.seatsAvailable} seats left`}
+              {soldOut
+                ? 'Sold out'
+                : event.seatsAvailable === 1
+                  ? '1 seat left'
+                  : `${event.seatsAvailable} seats left`}
             </p>
           </div>
           <Button

@@ -30,6 +30,9 @@ export function EventsPage() {
   const { data, isPending, isError, error, refetch } = useEvents(debouncedFilters)
 
   const events = data ?? []
+  const hasActiveFilters = Object.values(debouncedFilters).some(
+    (value) => value !== undefined && value !== '',
+  )
   const showCount = !isPending && !isError
   const countLabel =
     events.length === 1 ? '1 night' : events.length === 0 ? 'No nights' : `${events.length} nights`
@@ -69,10 +72,17 @@ export function EventsPage() {
               onRetry={() => void refetch()}
             />
           ) : events.length === 0 ? (
-            <EmptyState
-              title="No events match these filters."
-              description="Try fewer filters or a different search."
-            />
+            hasActiveFilters ? (
+              <EmptyState
+                title="No events match these filters."
+                description="Try fewer filters or a different search."
+              />
+            ) : (
+              <EmptyState
+                title="No events yet."
+                description="The programme is empty for now."
+              />
+            )
           ) : (
             <div className="grid gap-5 sm:grid-cols-2">
               {events.map((event) => (

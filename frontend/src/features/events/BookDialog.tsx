@@ -86,7 +86,7 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
           step={1}
           inputMode="numeric"
           error={errors.tickets?.message}
-          hint={`Up to ${event.seatsAvailable} seats per booking.`}
+          hint={`Up to ${event.seatsAvailable} ${event.seatsAvailable === 1 ? 'seat' : 'seats'} per booking.`}
           {...register('tickets', { valueAsNumber: true })}
         />
 
@@ -96,7 +96,7 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
 
         {safeTickets > event.seatsAvailable && (
           <p role="alert" className="text-sm font-medium text-[#A3203A]">
-            Only {event.seatsAvailable} seats left.
+            Only {event.seatsAvailable} {event.seatsAvailable === 1 ? 'seat' : 'seats'} left.
           </p>
         )}
 

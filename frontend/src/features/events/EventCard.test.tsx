@@ -30,6 +30,12 @@ describe('EventCard', () => {
     expect(screen.getByText('SUM-001')).toBeInTheDocument()
   })
 
+  it('uses the singular for the last seat', () => {
+    render(<EventCard event={{ ...baseEvent, seatsAvailable: 1 }} />)
+
+    expect(screen.getByText('1 seat left')).toBeInTheDocument()
+  })
+
   it('disables booking when the event is sold out', () => {
     render(<EventCard event={{ ...baseEvent, seatsAvailable: 0 }} />)
 

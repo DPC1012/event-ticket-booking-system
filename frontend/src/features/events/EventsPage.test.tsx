@@ -64,7 +64,7 @@ describe('EventsPage', () => {
     renderDashboard()
 
     expect(await screen.findByRole('status', { name: 'Loading events' })).toBeInTheDocument()
-    expect(await screen.findByText(/No events match these filters/)).toBeInTheDocument()
+    expect(await screen.findByText(/No events yet/)).toBeInTheDocument()
   })
 
   it('renders the event stubs', async () => {
