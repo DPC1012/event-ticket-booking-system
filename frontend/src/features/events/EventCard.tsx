@@ -32,11 +32,15 @@ export function EventCard({ event, onBook }: EventCardProps) {
       <div className="stub-perforation relative flex flex-1 flex-col gap-5 p-4 sm:p-5">
         <span
           aria-hidden="true"
-          className="stub-notch absolute -left-[9px] -top-2 h-4 w-4 rounded-full border border-line"
+          className={`stub-notch absolute -left-[9px] -top-2 h-4 w-4 rounded-full ${
+            soldOut ? '' : 'border border-line'
+          }`}
         />
         <span
           aria-hidden="true"
-          className="stub-notch absolute -bottom-2 -left-[9px] h-4 w-4 rounded-full border border-line"
+          className={`stub-notch absolute -bottom-2 -left-[9px] h-4 w-4 rounded-full ${
+            soldOut ? '' : 'border border-line'
+          }`}
         />
 
         <div>

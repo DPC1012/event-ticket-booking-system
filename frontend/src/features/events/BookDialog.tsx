@@ -106,10 +106,12 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
           </Button>
           <Button
             type="submit"
-            aria-label={`Book ${safeTickets} seats`}
+            aria-label={`Book ${safeTickets} ${safeTickets === 1 ? 'seat' : 'seats'}`}
             disabled={pending || unavailable}
           >
-            {pending ? 'Booking…' : 'Book seats'}
+            {pending
+              ? 'Booking…'
+              : `Book ${safeTickets} ${safeTickets === 1 ? 'seat' : 'seats'}`}
           </Button>
         </div>
       </form>

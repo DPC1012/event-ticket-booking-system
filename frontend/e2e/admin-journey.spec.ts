@@ -73,7 +73,7 @@ test('admin journey: create, add seats, edit, guarded delete, delete', async ({ 
   await expect(dashboardCard.getByText('90 seats left')).toBeVisible();
   await dashboardCard.getByRole('button', { name: 'Book seats' }).click();
   await page.getByLabel('Number of seats').fill('1');
-  await page.getByRole('button', { name: 'Book 1 seats' }).click();
+  await page.getByRole('button', { name: 'Book 1 seat' }).click();
   await expect(page.getByText(`Booked 1 seat for ${editedName}.`)).toBeVisible();
 
   await page.getByRole('link', { name: 'Manage events' }).click();

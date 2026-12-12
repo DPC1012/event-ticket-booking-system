@@ -41,7 +41,7 @@ function renderDialog(onClose = vi.fn()) {
 }
 
 const seatsInput = () => screen.getByLabelText('Number of seats')
-const submitButton = () => screen.getByRole('button', { name: /book .* seats/i })
+const submitButton = () => screen.getByRole('button', { name: /book \d+ seats?/i })
 
 describe('BookDialog', () => {
   it('opens with one seat and the matching total', async () => {

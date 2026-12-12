@@ -12,6 +12,8 @@ test-results/
 .gemini/
 .impeccable/*
 !.impeccable/config.json
+!.impeccable/surfaces/
+!.impeccable/surfaces/*.md
 frontend/.impeccable/*
 !frontend/.impeccable/live/
 !frontend/.impeccable/live/config.json
