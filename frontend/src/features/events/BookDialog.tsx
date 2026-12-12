@@ -39,16 +39,6 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
 
   const tickets = watch('tickets')
   const safeTickets = Number.isFinite(tickets) ? Math.max(0, Math.floor(tickets)) : 0
-  const overLimit = safeTickets > event.seatsAvailable
-  const quantityError = !Number.isFinite(tickets) || tickets < 1
-    ? 'Book at least one seat'
-    : !Number.isInteger(tickets)
-      ? 'Choose a whole number of seats'
-      : overLimit
-        ? `Only ${event.seatsAvailable} ${event.seatsAvailable === 1 ? 'seat' : 'seats'} left.`
-        : undefined
-  const validQuantity =
-    Number.isFinite(tickets) && Number.isInteger(tickets) && tickets >= 1 && !overLimit
   const total = event.ticketPrice * safeTickets
   const pending = isSubmitting || mutation.isPending
   const serverError =
@@ -71,11 +61,15 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
 
   return (
     <Dialog onClose={onClose} labelledBy="book-dialog-title">
-      <h2 id="book-dialog-title" className="text-2xl">
+      <p className="text-xs font-semibold text-ink/70">{event.code}</p>
+      <h2 id="book-dialog-title" className="mt-1 text-2xl">
         Book seats — {event.name}
       </h2>
       <p className="mt-1 text-sm text-ink/70">
         {formatDateTime(event.dateTime)} · {event.venue}
+      </p>
+      <p className="mt-1 text-sm text-ink/70">
+        {event.seatsAvailable === 1 ? '1 seat left' : `${event.seatsAvailable} seats left`}
       </p>
 
       <form className="mt-5 space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
@@ -95,18 +89,23 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
           max={event.seatsAvailable}
           step={1}
           inputMode="numeric"
-          error={errors.tickets?.message ?? quantityError}
-          hint={`Up to ${event.seatsAvailable} ${event.seatsAvailable === 1 ? 'seat' : 'seats'} per booking.`}
+          error={errors.tickets?.message}
+          hint={`Up to ${event.seatsAvailable} seats per booking.`}
           {...register('tickets', { valueAsNumber: true })}
         />
 
-        <p aria-live="polite" className="text-right font-display text-lg font-semibold tabular-nums">
-          Total {validQuantity ? formatMoney(total) : '—'}
-        </p>
+        <div className="flex items-center justify-between rounded-sm bg-midnight/5 px-3 py-2.5">
+          <span className="text-sm text-ink/70">Payable now</span>
+          <p aria-live="polite" className="font-display text-lg font-semibold">
+            Total {formatMoney(total)}
+          </p>
+        </div>
 
-        <p className="text-sm text-ink/70">
-          Seats are a quantity, not assigned seats. You can cancel before the event starts.
-        </p>
+        {safeTickets > event.seatsAvailable && (
+          <p role="alert" className="text-sm font-medium text-[#A3203A]">
+            Only {event.seatsAvailable} seats left.
+          </p>
+        )}
 
         <div className="flex flex-wrap justify-end gap-2 pt-1">
           <Button type="button" variant="ghost" onClick={onClose}>
@@ -114,12 +113,10 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
           </Button>
           <Button
             type="submit"
-            aria-label={`Book ${safeTickets} ${safeTickets === 1 ? 'seat' : 'seats'}`}
-            disabled={pending || unavailable || !validQuantity}
+            aria-label={`Book ${safeTickets} seats`}
+            disabled={pending || unavailable}
           >
-            {pending
-              ? 'Booking…'
-              : `Book ${safeTickets} ${safeTickets === 1 ? 'seat' : 'seats'}`}
+            {pending ? 'Booking…' : 'Book seats'}
           </Button>
         </div>
       </form>

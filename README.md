@@ -120,7 +120,7 @@ Errors use a consistent envelope: `{ "error": { "code": "...", "message": "..." 
 
 Captured from the seeded E2E stack (`frontend/e2e/screenshots.spec.ts` regenerates them):
 
-**Sign in** — wordmark bar plus the form only, no marketing panel.
+**Sign in** — split-panel auth shell with the Turnstile identity.
 
 ![Login](docs/screenshots/01-login.png)
 
@@ -128,7 +128,7 @@ Captured from the seeded E2E stack (`frontend/e2e/screenshots.spec.ts` regenerat
 
 ![Register](docs/screenshots/02-register.png)
 
-**Events dashboard (desktop)** — ticket-stub cards with vertical serial spine, each fact stated once, and disabled sold-out state.
+**Events dashboard (desktop)** — ticket-stub cards with vertical serial spine, category badges, and disabled sold-out state.
 
 ![Events dashboard](docs/screenshots/03-events-dashboard.png)
 

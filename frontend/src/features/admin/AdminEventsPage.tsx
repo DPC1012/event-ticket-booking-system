@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom'
 import { ApiError } from '../../api/client'
 import type { Event } from '../../api/types'
+import { Badge } from '../../components/Badge'
 import { Button } from '../../components/Button'
 import { EmptyState } from '../../components/EmptyState'
 import { ErrorState } from '../../components/ErrorState'
@@ -29,21 +30,23 @@ function AdminEventRow({
       className="flex flex-col gap-4 rounded-sm border border-line bg-white/70 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
     >
       <div className="min-w-0">
-        <span className="inline-block rounded-sm bg-midnight px-2 py-0.5 text-xs font-semibold text-paper">
-          {event.code}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-sm bg-midnight px-2 py-0.5 text-xs font-semibold text-paper">
+            {event.code}
+          </span>
+          <Badge tone="butter">{event.category}</Badge>
+          {started && <Badge tone="muted">Past</Badge>}
+          {event.seatsAvailable === 0 && <Badge tone="danger">Sold out</Badge>}
+        </div>
         <h2 id={titleId} className="mt-2 text-xl">
           {event.name}
         </h2>
         <p className="mt-1 text-sm text-ink/70">
-          {event.venue} · {formatDateTime(event.dateTime)} · {event.category}
-          {started ? ' · Past' : ''}
+          {event.venue} · {formatDateTime(event.dateTime)}
         </p>
-        <div className="mt-1 flex flex-wrap gap-x-4 text-sm tabular-nums text-ink/70">
+        <div className="mt-1 flex flex-wrap gap-x-4 text-sm text-ink/70">
           <span>{formatMoney(event.ticketPrice)}</span>
-          <span>
-            {event.seatsAvailable} {event.seatsAvailable === 1 ? 'seat' : 'seats'}
-          </span>
+          <span>{event.seatsAvailable} seats</span>
         </div>
       </div>
 
@@ -86,6 +89,9 @@ export function AdminEventsPage() {
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-4xl">Manage events</h1>
+          <p className="mt-2 text-ink/70">
+            The whole programme, past and upcoming. Changes appear for everyone immediately.
+          </p>
         </div>
         <Link
           to="/admin/events/new"

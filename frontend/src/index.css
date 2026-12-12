@@ -4,10 +4,9 @@
   --color-midnight: #0f3d3e;
   --color-paper: #f3f2ed;
   --color-ink: #16211f;
-  --color-flamingo: #d6455f;
+  --color-flamingo: #e85d75;
   --color-butter: #f2c14e;
   --color-line: #d8d5cc;
-  --color-error: #a3203a;
 
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
@@ -16,14 +15,12 @@
 @layer base {
   html {
     background-color: var(--color-paper);
-    color-scheme: light;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
     background-color: var(--color-paper);
-    caret-color: var(--color-midnight);
     color: var(--color-ink);
     font-family: var(--font-body);
     font-size: 16px;
@@ -71,6 +68,10 @@
     text-transform: uppercase;
     transform: rotate(-4deg);
   }
+}
+
+dialog::backdrop {
+  background-color: rgb(15 61 62 / 0.45);
 }
 
 @media (prefers-reduced-motion: no-preference) {

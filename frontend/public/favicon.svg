@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Turnstile">
   <rect width="32" height="32" rx="4" fill="#0F3D3E" />
   <path d="M13 7h6v2.2a2.8 2.8 0 0 1 0 5.6V27h-6V14.8a2.8 2.8 0 0 1 0-5.6V7Z" fill="#F3F2ED" />
-  <path d="M13 11h6" stroke="#D6455F" stroke-width="2" />
+  <path d="M13 11h6" stroke="#E85D75" stroke-width="2" />
 </svg>

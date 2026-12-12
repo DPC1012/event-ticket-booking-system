@@ -10,13 +10,12 @@ Every event in the product is a ticket, not a generic card. Cards carry a colour
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `--color-midnight` | `#0F3D3E` | Header, primary text on paper, primary (booking) button |
+| `--color-midnight` | `#0F3D3E` | Header, footer, primary text on paper, primary button |
 | `--color-paper` | `#F3F2ED` | Page background, card body |
 | `--color-ink` | `#16211F` | Body text, headings |
-| `--color-flamingo` | `#D6455F` | Focus rings, live accents, error tints |
-| `--color-butter` | `#F2C14E` | Text selection, active navigation text |
+| `--color-flamingo` | `#E85D75` | Booking actions, focus rings, live accents |
+| `--color-butter` | `#F2C14E` | Seat counts, price highlights, admin tags |
 | `--color-line` | `#D8D5CC` | Hairline borders, perforations, dividers |
-| `--color-error` | `#A3203A` | Field errors, sold-out and over-limit messages, destructive actions |
 
 Derived tints are mixed from these, never invented: `midnight/8` for hover washes, `ink/60` for secondary text, `flamingo/12` for error surfaces.
 
@@ -30,7 +29,7 @@ Scale: 40/32/24/20 for display and headings, 16 body, 14 secondary, 12 metadata.
 
 ## Layout
 
-A 12-column container, max width 1180px, left-aligned throughout. Events use a sticky 260px filter rail from `lg` and a stub grid that is 1 column below `sm`, 2 columns from `sm` (filters behind a disclosure below `lg`). Prices and seat counts use tabular figures so they line up; the price/seats block sits left under the event name.
+A 12-column container, max width 1180px, left-aligned throughout. Events use a sticky 3-column filter rail and a 2-column stub grid (1 column below 900px, filters behind a disclosure). Numbers — day of month, prices, seat counts — are right-aligned so they line up down the grid.
 
 ```
 ┌────────────────────────────────────────────────────────────┐
@@ -46,7 +45,7 @@ A 12-column container, max width 1180px, left-aligned throughout. Events use a s
 └──────────────┴─────────────────────────────────────────────┘
 ```
 
-The stub card: a 44px midnight spine on the left with the code rotated 90°, a dashed perforation at the spine boundary, then name, venue and date (stated once, joined by a single `·` separator), category as plain text, price, seats, and the Book button anchored to the bottom. Notches sit on the perforation line at the top and bottom edges. Auth pages are a wordmark bar plus the form only — no marketing panel, tagline, or intro copy. Page headings carry no intro paragraph; each fact is stated once, next to the control it belongs to (seat availability lives in the booking field hint, not repeated in the dialog header).
+The stub card: a 10px midnight spine on the left with the code rotated 90°, a dashed perforation at the spine boundary, then date block, name, venue, price, seats, and the Book button anchored to the bottom. The notch sits on the perforation line, vertically centred.
 
 Your tickets: full-width stubs stacked with 12px gaps. Cancelled stubs lose the spine colour, gain a rotated "Cancelled" stamp, and keep their history.
 
@@ -59,9 +58,9 @@ One orchestrated moment: event stubs settle in with a 40ms stagger on first load
 ## Principles
 
 1. The stub is the identity. One notch, one spine, one perforation — no other card chrome.
-2. Midnight frames and carries the primary (booking) action; paper holds content; flamingo is reserved for focus rings and live accents. Butter is selection and active-navigation text only.
+2. Midnight frames, paper holds content, flamingo is reserved for the action of booking. Butter only reports facts (seats, prices).
 3. Type does the hierarchy work; no decorative badges, gradients, or icon rows.
-4. Every state is named in plain words: "Sold out", "Started", "Cancelled", "No events yet", "No events match these filters", "Could not load events. Try again."
+4. Every state is named in plain words: "Sold out", "Started", "Cancelled", "No events match these filters", "Could not load events. Try again."
 5. Quiet chrome: hairline borders, no drop shadows except the paper-stack shadow on the floating dialog.
 6. Mobile is not a shrunken desktop: filters collapse, stubs keep their spine, tap targets stay at least 44px.
 
@@ -75,4 +74,4 @@ One orchestrated moment: event stubs settle in with a 40ms stagger on first load
 
 ## Review against the brief
 
-Checked for the common generated defaults: no warm cream + serif + terracotta cluster (paper is cool neutral, type is sans), no near-black + acid-green, no broadsheet hairline grid, no uniform rounded-card kit (stubs have an asymmetric spine and perforation), no all-caps eyebrows, one consistent `·` separator in meta lines and nowhere else, no arrow-suffixed buttons. The single aesthetic risk — rotated serial codes and punched notches — is grounded in the actual object being sold: a ticket. Semantic status colours are separate from the palette accents; error surfaces are flamingo tint, success is midnight text on a butter tint, never colour alone (all statuses carry a word).
+Checked for the common generated defaults: no warm cream + serif + terracotta cluster (paper is cool neutral, type is sans), no near-black + acid-green, no broadsheet hairline grid, no uniform rounded-card kit (stubs have an asymmetric spine and perforation), no all-caps eyebrows, no middle-dot metadata strings, no arrow-suffixed buttons. The single aesthetic risk — rotated serial codes and punched notches — is grounded in the actual object being sold: a ticket. Semantic status colours are separate from the palette accents; error surfaces are flamingo tint, success is midnight text on a butter tint, never colour alone (all statuses carry a word).

@@ -8,7 +8,7 @@ import { Button } from '../../components/Button'
 import { Field } from '../../components/Field'
 import { useCreateEvent, useUpdateEvent } from './useAdminEvents'
 
-const categorySuggestions = ['concert', 'comedy', 'theatre', 'talk']
+const categorySuggestions = ['concert', 'conference', 'sports', 'theatre']
 
 const eventSchema = z.object({
   code: z.string().trim().min(1, 'Event code is required').max(50),
@@ -107,6 +107,11 @@ export function EventForm({ mode, initial }: EventFormProps) {
   return (
     <div className="max-w-2xl">
       <h1 className="text-4xl">{mode === 'create' ? 'Create event' : 'Edit event'}</h1>
+      <p className="mt-2 text-ink/70">
+        {mode === 'create'
+          ? 'Add a night to the programme. Admin changes go live immediately.'
+          : `Editing ${initial?.code ?? 'event'}.`}
+      </p>
 
       <form className="mt-6 space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
         {serverError && (
@@ -128,7 +133,7 @@ export function EventForm({ mode, initial }: EventFormProps) {
           <Field
             label="Category"
             list="admin-category-suggestions"
-            hint="concert, comedy, theatre, talk."
+            hint="concert, conference, sports, theatre."
             error={errors.category?.message}
             {...register('category')}
           />

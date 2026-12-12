@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom'
 import { ApiError } from '../../api/client'
 import type { Booking } from '../../api/types'
+import { Badge } from '../../components/Badge'
 import { Button } from '../../components/Button'
 import { EmptyState } from '../../components/EmptyState'
 import { ErrorState } from '../../components/ErrorState'
@@ -26,29 +27,27 @@ function BookingCard({ booking, onCancel }: { booking: Booking; onCancel: (booki
   return (
     <article
       aria-labelledby={titleId}
-      className="relative flex overflow-hidden rounded-sm border border-line bg-white/70"
+      className={`flex overflow-hidden rounded-sm border bg-white/70 ${
+        cancelled ? 'border-line opacity-80' : 'border-line'
+      }`}
     >
       <div
         aria-hidden="true"
-        className={`relative w-11 shrink-0 overflow-hidden ${
+        className={`flex w-11 shrink-0 items-center justify-center py-4 ${
           cancelled ? 'bg-ink/25 text-paper' : 'bg-midnight text-paper'
         }`}
       >
-        <span className="absolute inset-y-3 left-1/2 flex -translate-x-1/2 rotate-180 items-center justify-center overflow-hidden font-display text-[11px] font-semibold whitespace-nowrap tracking-[0.18em] [text-overflow:ellipsis] [writing-mode:vertical-rl]">
+        <span className="rotate-180 font-display text-[11px] font-semibold tracking-[0.18em] [writing-mode:vertical-rl]">
           {event?.code ?? 'TICKET'}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div>
-          {cancelled && (
-            <span className="stamp absolute right-4 top-4 text-xs text-ink/75 sm:right-5 sm:top-5">
-              Cancelled
-            </span>
-          )}
-          <p className="text-xs font-medium text-ink/70">
-            {cancelled ? '' : 'Confirmed · '}Booked {formatDate(booking.bookedAt)}
-          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone={cancelled ? 'muted' : 'success'}>{cancelled ? 'Cancelled' : 'Confirmed'}</Badge>
+            <span className="text-xs text-ink/70">Booked {formatDate(booking.bookedAt)}</span>
+          </div>
           <h2 id={titleId} className="mt-2 text-xl">
             {event?.name ?? 'Event'}
           </h2>
@@ -57,9 +56,7 @@ function BookingCard({ booking, onCancel }: { booking: Booking; onCancel: (booki
           </p>
           <p className="mt-1 text-sm text-ink/70">
             {booking.tickets === 1 ? '1 ticket' : `${booking.tickets} tickets`} ·{' '}
-            <span className="font-semibold tabular-nums text-ink">
-              {formatMoney(booking.totalPrice)}
-            </span>
+            <span className="font-semibold text-ink">{formatMoney(booking.totalPrice)}</span>
           </p>
           {cancelled && (
             <p className="mt-2 text-sm text-ink/70">Seats returned to the pool.</p>
@@ -86,6 +83,7 @@ export function MyBookingsPage() {
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-4xl">Your tickets</h1>
+          <p className="mt-2 text-ink/70">Everything you have booked, including cancelled history.</p>
         </div>
         {!isPending && !isError && bookings.length > 0 && (
           <p aria-live="polite" className="text-sm font-medium text-ink/70">

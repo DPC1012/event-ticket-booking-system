@@ -35,7 +35,7 @@ test('admin journey: create, add seats, edit, guarded delete, delete', async ({ 
   await page.getByRole('link', { name: 'Manage events' }).click();
   await expect(page.getByRole('heading', { name: 'Manage events' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'E2E Winter Gala' })).toBeVisible();
-  await expect(page.getByText(/Past/)).toBeVisible();
+  await expect(page.getByText('Past', { exact: true })).toBeVisible();
 
   await page.getByRole('link', { name: 'Create event' }).click();
   await expect(page.getByRole('heading', { name: 'Create event' })).toBeVisible();
@@ -73,7 +73,7 @@ test('admin journey: create, add seats, edit, guarded delete, delete', async ({ 
   await expect(dashboardCard.getByText('90 seats left')).toBeVisible();
   await dashboardCard.getByRole('button', { name: 'Book seats' }).click();
   await page.getByLabel('Number of seats').fill('1');
-  await page.getByRole('button', { name: 'Book 1 seat' }).click();
+  await page.getByRole('button', { name: 'Book 1 seats' }).click();
   await expect(page.getByText(`Booked 1 seat for ${editedName}.`)).toBeVisible();
 
   await page.getByRole('link', { name: 'Manage events' }).click();

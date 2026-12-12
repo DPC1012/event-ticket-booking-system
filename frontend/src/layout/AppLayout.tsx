@@ -2,7 +2,7 @@ import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 
 function navClass({ isActive }: { isActive: boolean }): string {
-  return `inline-flex min-h-11 items-center rounded-sm px-2 py-1 text-sm font-medium transition-colors ${
+  return `rounded-sm px-2 py-1 text-sm font-medium transition-colors ${
     isActive ? 'bg-paper/15 text-butter' : 'text-paper/85 hover:bg-paper/10 hover:text-paper'
   }`
 }
@@ -48,7 +48,7 @@ export function AppLayout() {
                 <button
                   type="button"
                   onClick={logout}
-                  className="inline-flex min-h-11 items-center justify-center rounded-sm border border-paper/30 px-3 py-1.5 text-sm font-medium text-paper hover:bg-paper/10"
+                  className="rounded-sm border border-paper/30 px-3 py-1.5 text-sm font-medium text-paper hover:bg-paper/10"
                 >
                   Sign out
                 </button>
@@ -57,7 +57,7 @@ export function AppLayout() {
               status === 'anonymous' && (
                 <Link
                   to="/login"
-                  className="inline-flex min-h-11 items-center justify-center rounded-sm border border-paper/30 px-3 py-1.5 text-sm font-medium text-paper hover:bg-paper/10"
+                  className="rounded-sm border border-paper/30 px-3 py-1.5 text-sm font-medium text-paper hover:bg-paper/10"
                 >
                   Sign in
                 </Link>
@@ -74,6 +74,12 @@ export function AppLayout() {
       >
         <Outlet />
       </main>
+
+      <footer className="border-t border-line">
+        <div className="mx-auto w-full max-w-[1180px] px-4 py-6 text-sm text-ink/70 sm:px-6 lg:px-8">
+          Turnstile — the front door to a small venue programme.
+        </div>
+      </footer>
     </div>
   )
 }

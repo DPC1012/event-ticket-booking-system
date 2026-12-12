@@ -6,15 +6,12 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { Link } from 'react-router-dom'
 
 type ToastType = 'success' | 'error'
 
 export interface ToastInput {
   type: ToastType
   message: string
-  actionLabel?: string
-  actionTo?: string
 }
 
 interface Toast extends ToastInput {
@@ -63,22 +60,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto w-full max-w-sm rounded-sm border px-4 py-3 text-sm font-medium ${styles[toast.type]}`}
+            className={`pointer-events-auto w-full max-w-sm rounded-sm border px-4 py-3 text-sm font-medium shadow-lg ${styles[toast.type]}`}
           >
             <div className="flex items-start justify-between gap-3">
               <span>{toast.message}</span>
-              {toast.actionLabel && toast.actionTo && (
-                <Link
-                  to={toast.actionTo}
-                  className="inline-flex min-h-11 shrink-0 items-center px-2 text-xs font-semibold underline"
-                >
-                  {toast.actionLabel}
-                </Link>
-              )}
               <button
                 type="button"
                 onClick={() => dismiss(toast.id)}
-                className="inline-flex min-h-11 shrink-0 items-center px-2 text-xs font-semibold underline"
+                className="text-xs font-semibold underline"
               >
                 Dismiss
               </button>
