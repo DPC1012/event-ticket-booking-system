@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #0f3d3e;
+  --color-paper: #f3f2ed;
+  --color-ink: #16211f;
+  --color-flamingo: #e85d75;
+  --color-butter: #f2c14e;
+  --color-line: #d8d5cc;
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-flamingo);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-butter);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .stub-perforation {
+    border-left: 2px dashed var(--color-line);
+  }
+
+  .stub-notch {
+    background-color: var(--color-paper);
+  }
+
+  .stamp {
+    border: 2px solid currentColor;
+    border-radius: 2px;
+    padding: 0.1rem 0.5rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transform: rotate(-4deg);
+  }
+}
+
+dialog::backdrop {
+  background-color: rgb(15 61 62 / 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stub-enter {
+    animation: stub-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  dialog[open] {
+    animation: dialog-in 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes stub-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
