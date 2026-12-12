@@ -10,7 +10,11 @@ test-results/
 .agents/
 .claude/
 .gemini/
-.impeccable/
+.impeccable/*
+!.impeccable/config.json
+frontend/.impeccable/*
+!frontend/.impeccable/live/
+!frontend/.impeccable/live/config.json
 .opencode/
 .superpowers/
 *.log
