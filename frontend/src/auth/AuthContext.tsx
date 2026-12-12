@@ -37,6 +37,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return
     }
 
+    if (user) {
+      return
+    }
+
     let cancelled = false
 
     apiFetch<{ user: User }>('/auth/me', {}, token)
@@ -56,7 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true
     }
-  }, [token])
+  }, [token, user])
 
   const applySession = useCallback((session: AuthResponse) => {
     localStorage.setItem(TOKEN_KEY, session.token)
