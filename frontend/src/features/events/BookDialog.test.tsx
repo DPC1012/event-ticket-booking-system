@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HttpResponse, http } from 'msw'
+import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 import { AuthProvider } from '../../auth/AuthContext'
 import type { Event } from '../../api/types'
@@ -30,9 +31,11 @@ function renderDialog(onClose = vi.fn()) {
   render(
     <QueryClientProvider client={client}>
       <AuthProvider>
-        <ToastProvider>
-          <BookDialog event={event} onClose={onClose} />
-        </ToastProvider>
+        <MemoryRouter>
+          <ToastProvider>
+            <BookDialog event={event} onClose={onClose} />
+          </ToastProvider>
+        </MemoryRouter>
       </AuthProvider>
     </QueryClientProvider>,
   )
@@ -100,6 +103,10 @@ describe('BookDialog', () => {
     expect(posted).toBe(1)
     expect(body).toEqual({ tickets: 2 })
     expect(await screen.findByText('Booked 2 seats for Summer Night.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'View your tickets' })).toHaveAttribute(
+      'href',
+      '/bookings',
+    )
   })
 
   it('keeps the dialog open and shows the server message when seats run out', async () => {
@@ -142,6 +149,36 @@ describe('BookDialog', () => {
 
     expect(await screen.findByText('Book at least one seat')).toBeInTheDocument()
     expect(posted).toBe(0)
+  })
+
+  it('blocks an over-limit quantity in the field and disables submit', async () => {
+    const browser = userEvent.setup()
+    let posted = 0
+
+    server.use(
+      http.post('*/api/events/event-1/book', () => {
+        posted += 1
+        return HttpResponse.json({ booking: {} }, { status: 201 })
+      }),
+    )
+
+    renderDialog()
+
+    await browser.clear(seatsInput())
+    await browser.type(seatsInput(), '11')
+
+    expect(await screen.findByText('Only 10 seats left.')).toBeInTheDocument()
+    expect(submitButton()).toBeDisabled()
+    expect(posted).toBe(0)
+  })
+
+  it('shows a dash total while the quantity is invalid', async () => {
+    const browser = userEvent.setup()
+    renderDialog()
+
+    await browser.clear(seatsInput())
+
+    expect(await screen.findByText('Total —')).toBeInTheDocument()
   })
 
   it('traps tab focus and closes on Escape', async () => {

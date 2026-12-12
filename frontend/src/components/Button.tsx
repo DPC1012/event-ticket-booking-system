@@ -18,7 +18,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 export function Button({ variant = 'primary', className = '', ...props }: ButtonProps) {
   return (
     <button
-      className={`inline-flex min-h-11 items-center justify-center rounded-sm px-4 py-2 font-semibold transition-colors disabled:cursor-not-allowed ${variants[variant]} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center rounded-sm px-4 py-2 font-semibold motion-safe:transition-colors disabled:cursor-not-allowed ${variants[variant]} ${className}`}
       {...props}
     />
   )

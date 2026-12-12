@@ -39,6 +39,8 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
 
   const tickets = watch('tickets')
   const safeTickets = Number.isFinite(tickets) ? Math.max(0, Math.floor(tickets)) : 0
+  const overLimit = safeTickets > event.seatsAvailable
+  const validQuantity = safeTickets >= 1 && !overLimit
   const total = event.ticketPrice * safeTickets
   const pending = isSubmitting || mutation.isPending
   const serverError =
@@ -85,20 +87,23 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
           max={event.seatsAvailable}
           step={1}
           inputMode="numeric"
-          error={errors.tickets?.message}
+          error={
+            errors.tickets?.message ??
+            (overLimit
+              ? `Only ${event.seatsAvailable} ${event.seatsAvailable === 1 ? 'seat' : 'seats'} left.`
+              : undefined)
+          }
           hint={`Up to ${event.seatsAvailable} ${event.seatsAvailable === 1 ? 'seat' : 'seats'} per booking.`}
           {...register('tickets', { valueAsNumber: true })}
         />
 
         <p aria-live="polite" className="text-right font-display text-lg font-semibold tabular-nums">
-          Total {formatMoney(total)}
+          Total {validQuantity ? formatMoney(total) : '—'}
         </p>
 
-        {safeTickets > event.seatsAvailable && (
-          <p role="alert" className="text-sm font-medium text-[#A3203A]">
-            Only {event.seatsAvailable} {event.seatsAvailable === 1 ? 'seat' : 'seats'} left.
-          </p>
-        )}
+        <p className="text-sm text-ink/70">
+          Seats are a quantity, not assigned seats. You can cancel before the event starts.
+        </p>
 
         <div className="flex flex-wrap justify-end gap-2 pt-1">
           <Button type="button" variant="ghost" onClick={onClose}>
@@ -107,7 +112,7 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
           <Button
             type="submit"
             aria-label={`Book ${safeTickets} ${safeTickets === 1 ? 'seat' : 'seats'}`}
-            disabled={pending || unavailable}
+            disabled={pending || unavailable || overLimit}
           >
             {pending
               ? 'Booking…'

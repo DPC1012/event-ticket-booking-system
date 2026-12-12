@@ -28,6 +28,7 @@ describe('EventCard', () => {
     expect(screen.getByText(/Jun 1, 2027/)).toBeInTheDocument()
     expect(screen.getByText('12 seats left')).toBeInTheDocument()
     expect(screen.getByText('SUM-001')).toBeInTheDocument()
+    expect(screen.getByText('Event code SUM-001')).toBeInTheDocument()
   })
 
   it('uses the singular for the last seat', () => {
@@ -52,6 +53,8 @@ describe('EventCard', () => {
     )
 
     expect(screen.getByRole('button', { name: 'Started' })).toBeDisabled()
+    expect(screen.getByText('Started', { selector: 'p' })).toBeInTheDocument()
+    expect(screen.queryByText(/seats left/)).not.toBeInTheDocument()
   })
 
   it('notifies the page when the book button is used', async () => {

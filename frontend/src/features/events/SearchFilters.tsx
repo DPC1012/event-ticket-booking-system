@@ -3,7 +3,7 @@ import type { EventFilters } from '../../api/events'
 import { Button } from '../../components/Button'
 import { Field } from '../../components/Field'
 
-const categorySuggestions = ['concert', 'conference', 'sports', 'theatre']
+const categorySuggestions = ['concert', 'comedy', 'theatre', 'talk']
 
 interface SearchFiltersProps {
   value: EventFilters
@@ -13,6 +13,21 @@ interface SearchFiltersProps {
 
 export function SearchFilters({ value, onChange, onReset }: SearchFiltersProps) {
   const [open, setOpen] = useState(false)
+
+  const dateError =
+    value.dateFrom && value.dateTo && value.dateFrom > value.dateTo
+      ? 'From date is after To date'
+      : undefined
+  const minPrice = Number(value.minPrice)
+  const maxPrice = Number(value.maxPrice)
+  const priceError =
+    value.minPrice &&
+    value.maxPrice &&
+    Number.isFinite(minPrice) &&
+    Number.isFinite(maxPrice) &&
+    minPrice > maxPrice
+      ? 'Min price is above Max price'
+      : undefined
 
   function update(field: keyof EventFilters, next: string) {
     onChange({ ...value, [field]: next })
@@ -34,13 +49,14 @@ export function SearchFilters({ value, onChange, onReset }: SearchFiltersProps) 
       <button
         type="button"
         aria-expanded={open}
+        aria-controls="filters-panel"
         onClick={() => setOpen((current) => !current)}
         className="flex min-h-11 w-full items-center justify-between text-sm font-semibold text-midnight lg:hidden"
       >
         {open ? 'Hide filters' : 'Show filters'}
         <svg
           aria-hidden="true"
-          className={`h-4 w-4 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`h-4 w-4 shrink-0 motion-safe:transition-transform ${open ? 'rotate-180' : ''}`}
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -52,7 +68,7 @@ export function SearchFilters({ value, onChange, onReset }: SearchFiltersProps) 
         </svg>
       </button>
 
-      <div className={`mt-4 space-y-4 ${open ? 'block' : 'hidden'} lg:block`}>
+      <div id="filters-panel" className={`space-y-4 ${open ? 'block' : 'hidden'} lg:block`}>
           <Field
             label="Name"
             type="search"
@@ -67,39 +83,28 @@ export function SearchFilters({ value, onChange, onReset }: SearchFiltersProps) 
             onChange={(event) => update('venue', event.target.value)}
           />
 
-          <div className="space-y-1.5">
-            <label htmlFor="filter-category" className="block text-sm font-semibold text-ink">
-              Category
-            </label>
-            <input
-              id="filter-category"
-              list="category-suggestions"
-              placeholder="concert, theatre…"
-              value={value.category ?? ''}
-              onChange={(event) => update('category', event.target.value)}
-              className="w-full rounded-sm border border-line bg-white/70 px-3 py-2.5 text-ink placeholder:text-ink/70 focus:border-midnight"
-            />
-            <datalist id="category-suggestions">
-              {categorySuggestions.map((category) => (
-                <option key={category} value={category} />
-              ))}
-            </datalist>
-          </div>
+          <Field
+            id="filter-category"
+            label="Category"
+            list="category-suggestions"
+            placeholder="concert, theatre…"
+            value={value.category ?? ''}
+            onChange={(event) => update('category', event.target.value)}
+          />
 
-          <div className="grid grid-cols-2 gap-3">
-            <Field
-              label="From"
-              type="date"
-              value={value.dateFrom ?? ''}
-              onChange={(event) => update('dateFrom', event.target.value)}
-            />
-            <Field
-              label="To"
-              type="date"
-              value={value.dateTo ?? ''}
-              onChange={(event) => update('dateTo', event.target.value)}
-            />
-          </div>
+          <Field
+            label="From"
+            type="date"
+            error={dateError}
+            value={value.dateFrom ?? ''}
+            onChange={(event) => update('dateFrom', event.target.value)}
+          />
+          <Field
+            label="To"
+            type="date"
+            value={value.dateTo ?? ''}
+            onChange={(event) => update('dateTo', event.target.value)}
+          />
 
           <div className="grid grid-cols-2 gap-3">
             <Field
@@ -109,6 +114,7 @@ export function SearchFilters({ value, onChange, onReset }: SearchFiltersProps) 
               step="0.01"
               inputMode="decimal"
               placeholder="0"
+              error={priceError}
               value={value.minPrice ?? ''}
               onChange={(event) => update('minPrice', event.target.value)}
             />
@@ -124,6 +130,12 @@ export function SearchFilters({ value, onChange, onReset }: SearchFiltersProps) 
             />
           </div>
       </div>
+
+      <datalist id="category-suggestions">
+        {categorySuggestions.map((category) => (
+          <option key={category} value={category} />
+        ))}
+      </datalist>
     </form>
   )
 }

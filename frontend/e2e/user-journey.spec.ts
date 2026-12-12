@@ -32,7 +32,7 @@ test('user journey: register, search, book, cancel, seats restored', async ({ pa
   await expect(page.getByText('Booked 2 seats for E2E Summer Night.')).toBeVisible();
   await expect(card.getByText('38 seats left')).toBeVisible();
 
-  await page.getByRole('link', { name: 'Your tickets' }).click();
+  await page.getByRole('link', { name: 'Your tickets', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Your tickets' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'E2E Summer Night' })).toBeVisible();
   await expect(page.getByText('Confirmed')).toBeVisible();

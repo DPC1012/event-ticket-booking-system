@@ -4,9 +4,10 @@
   --color-midnight: #0f3d3e;
   --color-paper: #f3f2ed;
   --color-ink: #16211f;
-  --color-flamingo: #e85d75;
+  --color-flamingo: #d6455f;
   --color-butter: #f2c14e;
   --color-line: #d8d5cc;
+  --color-error: #a3203a;
 
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
@@ -70,10 +71,6 @@
     text-transform: uppercase;
     transform: rotate(-4deg);
   }
-}
-
-dialog::backdrop {
-  background-color: rgb(15 61 62 / 0.45);
 }
 
 @media (prefers-reduced-motion: no-preference) {

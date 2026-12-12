@@ -8,7 +8,7 @@ import { Button } from '../../components/Button'
 import { Field } from '../../components/Field'
 import { useCreateEvent, useUpdateEvent } from './useAdminEvents'
 
-const categorySuggestions = ['concert', 'conference', 'sports', 'theatre']
+const categorySuggestions = ['concert', 'comedy', 'theatre', 'talk']
 
 const eventSchema = z.object({
   code: z.string().trim().min(1, 'Event code is required').max(50),
@@ -128,7 +128,7 @@ export function EventForm({ mode, initial }: EventFormProps) {
           <Field
             label="Category"
             list="admin-category-suggestions"
-            hint="concert, conference, sports, theatre."
+            hint="concert, comedy, theatre, talk."
             error={errors.category?.message}
             {...register('category')}
           />

@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { delay, HttpResponse, http } from 'msw'
 import { beforeEach, describe, expect, it } from 'vitest'
@@ -91,7 +91,8 @@ describe('EventsPage', () => {
     await browser.type(screen.getByLabelText('Name'), 'jazz')
     expect(await screen.findByText(/No events match these filters/)).toBeInTheDocument()
 
-    await browser.click(screen.getByRole('button', { name: /reset/i }))
+    const resetButtons = screen.getAllByRole('button', { name: 'Reset filters' })
+    await browser.click(resetButtons[resetButtons.length - 1])
     expect(await screen.findByRole('heading', { name: 'Summer Night' })).toBeInTheDocument()
   })
 
@@ -184,5 +185,67 @@ describe('EventsPage', () => {
       },
       { timeout: 3000 },
     )
+  })
+
+  it('summarises active filters as removable chips', async () => {
+    const browser = userEvent.setup()
+    server.use(
+      http.get('*/api/events', () => HttpResponse.json({ events })),
+      http.get('*/api/events/search', () => HttpResponse.json({ events })),
+    )
+
+    renderDashboard()
+
+    expect(await screen.findByRole('heading', { name: 'Summer Night' })).toBeInTheDocument()
+
+    await browser.type(screen.getByLabelText('Name'), 'jazz')
+
+    const chip = await screen.findByRole('button', { name: 'Clear Name filter' })
+    expect(chip).toHaveTextContent('Name: jazz')
+
+    await browser.click(chip)
+
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: 'Clear Name filter' })).not.toBeInTheDocument(),
+    )
+    expect(screen.getByLabelText('Name')).toHaveValue('')
+  })
+
+  it('flags contradictory date and price ranges in the fields', async () => {
+    server.use(
+      http.get('*/api/events', () => HttpResponse.json({ events })),
+      http.get('*/api/events/search', () => HttpResponse.json({ events: [] })),
+    )
+
+    renderDashboard()
+
+    expect(await screen.findByRole('heading', { name: 'Summer Night' })).toBeInTheDocument()
+
+    fireEvent.change(screen.getByLabelText('From'), { target: { value: '2027-07-01' } })
+    fireEvent.change(screen.getByLabelText('To'), { target: { value: '2027-06-01' } })
+    expect(await screen.findByText('From date is after To date')).toBeInTheDocument()
+
+    fireEvent.change(screen.getByLabelText('Min price'), { target: { value: '50' } })
+    fireEvent.change(screen.getByLabelText('Max price'), { target: { value: '10' } })
+    expect(await screen.findByText('Min price is above Max price')).toBeInTheDocument()
+  })
+
+  it('shows Updating while a refetch is in flight', async () => {
+    const browser = userEvent.setup()
+    server.use(
+      http.get('*/api/events', () => HttpResponse.json({ events })),
+      http.get('*/api/events/search', async () => {
+        await delay(800)
+        return HttpResponse.json({ events: [events[0]] })
+      }),
+    )
+
+    renderDashboard()
+
+    expect(await screen.findByRole('heading', { name: 'Summer Night' })).toBeInTheDocument()
+
+    await browser.type(screen.getByLabelText('Name'), 'sum')
+
+    expect(await screen.findByText('Updating…')).toBeInTheDocument()
   })
 })

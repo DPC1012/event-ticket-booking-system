@@ -29,7 +29,7 @@ export function Field({ label, error, hint, id, className = '', ...input }: Fiel
         </p>
       )}
       {error && (
-        <p id={messageId} role="alert" className="text-sm font-medium text-[#A3203A]">
+        <p id={messageId} role="alert" className="text-sm font-medium text-error">
           {error}
         </p>
       )}
