@@ -1,8 +1,13 @@
 import { Router } from 'express';
 import { eventService } from '../../../container';
-import { requireAdmin, requireAuth } from '../middleware/auth';
-import { createEventSchema } from '../schemas/event';
-import { parseBody } from '../validation';
+import { errors } from '../../../domain/errors';
+import { AuthRequest, requireAdmin, requireAuth } from '../middleware/auth';
+import {
+  createEventSchema,
+  listEventsSchema,
+  searchEventsSchema,
+} from '../schemas/event';
+import { parseBody, parseQuery } from '../validation';
 
 export const eventsRouter = Router();
 
@@ -11,4 +16,29 @@ eventsRouter.post('/', requireAuth, requireAdmin, async (req, res) => {
   const event = await eventService.create(input);
 
   res.status(201).json({ event });
+});
+
+eventsRouter.get('/', requireAuth, async (req: AuthRequest, res) => {
+  const { includePast } = parseQuery(listEventsSchema, req.query);
+
+  if (includePast && req.user?.role !== 'ADMIN') {
+    throw errors.forbidden('Admin access required');
+  }
+
+  const events = await eventService.list(includePast);
+
+  res.status(200).json({ events });
+});
+
+eventsRouter.get('/search', requireAuth, async (req, res) => {
+  const filters = parseQuery(searchEventsSchema, req.query);
+  const events = await eventService.search(filters);
+
+  res.status(200).json({ events });
+});
+
+eventsRouter.get('/:id', requireAuth, async (req, res) => {
+  const event = await eventService.getById(req.params.id);
+
+  res.status(200).json({ event });
 });

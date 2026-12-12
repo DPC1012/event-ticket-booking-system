@@ -24,3 +24,21 @@ export const createEventSchema = z.object({
 });
 
 export type CreateEventBody = z.infer<typeof createEventSchema>;
+
+export const listEventsSchema = z
+  .object({
+    includePast: z.enum(['true', 'false']).optional(),
+  })
+  .transform((query) => ({ includePast: query.includePast === 'true' }));
+
+export const searchEventsSchema = z.object({
+  name: z.string().trim().min(1).max(200).optional(),
+  venue: z.string().trim().min(1).max(200).optional(),
+  category: z.string().trim().min(1).max(100).optional(),
+  dateFrom: z.string().datetime({ offset: true }).optional(),
+  dateTo: z.string().datetime({ offset: true }).optional(),
+  minPrice: z.coerce.number().nonnegative().optional(),
+  maxPrice: z.coerce.number().nonnegative().optional(),
+});
+
+export type SearchEventsQuery = z.infer<typeof searchEventsSchema>;

@@ -57,6 +57,19 @@ export interface NewEventInput {
 
 export interface EventRepository {
   create(input: NewEventInput): Promise<EventRecord>;
+  findById(id: string): Promise<EventRecord | null>;
+  findUpcoming(filters: EventFilters, now: Date): Promise<EventRecord[]>;
+  findAll(filters: EventFilters): Promise<EventRecord[]>;
+}
+
+export interface EventFilters {
+  name?: string;
+  venue?: string;
+  category?: string;
+  dateFrom?: Date;
+  dateTo?: Date;
+  minPriceCents?: number;
+  maxPriceCents?: number;
 }
 
 export function toEventView(event: EventRecord): EventView {
