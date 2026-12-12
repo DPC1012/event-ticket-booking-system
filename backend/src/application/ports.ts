@@ -63,6 +63,7 @@ export interface EventRepository {
   update(id: string, input: Partial<NewEventInput>): Promise<EventRecord>;
   delete(id: string): Promise<void>;
   hasBookings(eventId: string): Promise<boolean>;
+  addSeats(id: string, seats: number): Promise<EventRecord>;
 }
 
 export interface EventFilters {

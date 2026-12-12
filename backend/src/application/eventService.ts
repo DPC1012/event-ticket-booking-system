@@ -1,5 +1,5 @@
 import { errors } from '../domain/errors';
-import { normalizeEventCode } from '../domain/eventRules';
+import { assertSeatCount, normalizeEventCode } from '../domain/eventRules';
 import { toCents } from '../domain/money';
 import {
   toEventView,
@@ -116,5 +116,12 @@ export class EventService {
     }
 
     await this.events.delete(id);
+  }
+
+  async addSeats(id: string, seats: number): Promise<EventView> {
+    assertSeatCount(seats);
+
+    const event = await this.events.addSeats(id, seats);
+    return toEventView(event);
   }
 }

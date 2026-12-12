@@ -48,3 +48,12 @@ export const searchEventsSchema = z.object({
 });
 
 export type SearchEventsQuery = z.infer<typeof searchEventsSchema>;
+
+export const addSeatsSchema = z.object({
+  seats: z
+    .number({ invalid_type_error: 'Seats must be a number' })
+    .int('Seats must be a whole number')
+    .min(1, 'Add at least one seat'),
+});
+
+export type AddSeatsBody = z.infer<typeof addSeatsSchema>;

@@ -104,4 +104,18 @@ export class PrismaEventRepository implements EventRepository {
     const count = await prisma.booking.count({ where: { eventId } });
     return count > 0;
   }
+
+  async addSeats(id: string, seats: number): Promise<EventRecord> {
+    try {
+      return await prisma.event.update({
+        where: { id },
+        data: { seatsAvailable: { increment: seats } },
+      });
+    } catch (error) {
+      if (isPrismaError(error, 'P2025')) {
+        throw errors.notFound('Event not found');
+      }
+      throw error;
+    }
+  }
 }

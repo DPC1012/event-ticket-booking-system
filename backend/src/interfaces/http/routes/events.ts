@@ -3,6 +3,7 @@ import { eventService } from '../../../container';
 import { errors } from '../../../domain/errors';
 import { AuthRequest, requireAdmin, requireAuth } from '../middleware/auth';
 import {
+  addSeatsSchema,
   createEventSchema,
   listEventsSchema,
   searchEventsSchema,
@@ -55,4 +56,11 @@ eventsRouter.delete('/:id', requireAuth, requireAdmin, async (req, res) => {
   await eventService.delete(req.params.id);
 
   res.status(200).json({ message: 'Event deleted' });
+});
+
+eventsRouter.post('/:id/add-seats', requireAuth, requireAdmin, async (req, res) => {
+  const { seats } = parseBody(addSeatsSchema, req.body);
+  const event = await eventService.addSeats(req.params.id, seats);
+
+  res.status(200).json({ event });
 });
