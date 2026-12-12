@@ -1,4 +1,5 @@
 import type { Role } from '@prisma/client';
+import { fromCents } from '../domain/money';
 
 export interface UserRecord {
   id: string;
@@ -27,4 +28,38 @@ export interface UserRepository {
 export function toPublicUser(user: UserRecord): PublicUser {
   const { passwordHash: _passwordHash, ...publicUser } = user;
   return publicUser;
+}
+
+export interface EventRecord {
+  id: string;
+  code: string;
+  name: string;
+  venue: string;
+  category: string;
+  dateTime: Date;
+  ticketPriceCents: number;
+  seatsAvailable: number;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export type EventView = Omit<EventRecord, 'ticketPriceCents'> & { ticketPrice: number };
+
+export interface NewEventInput {
+  code: string;
+  name: string;
+  venue: string;
+  category: string;
+  dateTime: Date;
+  ticketPriceCents: number;
+  seatsAvailable: number;
+}
+
+export interface EventRepository {
+  create(input: NewEventInput): Promise<EventRecord>;
+}
+
+export function toEventView(event: EventRecord): EventView {
+  const { ticketPriceCents, ...rest } = event;
+  return { ...rest, ticketPrice: fromCents(ticketPriceCents) };
 }
