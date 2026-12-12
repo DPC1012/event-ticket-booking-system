@@ -71,4 +71,37 @@ export class PrismaEventRepository implements EventRepository {
       orderBy: { dateTime: 'asc' },
     });
   }
+
+  async update(id: string, input: Partial<NewEventInput>): Promise<EventRecord> {
+    try {
+      return await prisma.event.update({ where: { id }, data: input });
+    } catch (error) {
+      if (isPrismaError(error, 'P2002')) {
+        throw errors.conflict('DUPLICATE_EVENT_CODE', 'An event with that code already exists');
+      }
+      if (isPrismaError(error, 'P2025')) {
+        throw errors.notFound('Event not found');
+      }
+      throw error;
+    }
+  }
+
+  async delete(id: string): Promise<void> {
+    try {
+      await prisma.event.delete({ where: { id } });
+    } catch (error) {
+      if (isPrismaError(error, 'P2025')) {
+        throw errors.notFound('Event not found');
+      }
+      if (isPrismaError(error, 'P2003')) {
+        throw errors.conflict('EVENT_HAS_BOOKINGS', 'Cannot delete an event that has bookings');
+      }
+      throw error;
+    }
+  }
+
+  async hasBookings(eventId: string): Promise<boolean> {
+    const count = await prisma.booking.count({ where: { eventId } });
+    return count > 0;
+  }
 }

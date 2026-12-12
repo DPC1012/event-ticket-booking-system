@@ -6,6 +6,7 @@ import {
   createEventSchema,
   listEventsSchema,
   searchEventsSchema,
+  updateEventSchema,
 } from '../schemas/event';
 import { parseBody, parseQuery } from '../validation';
 
@@ -41,4 +42,17 @@ eventsRouter.get('/:id', requireAuth, async (req, res) => {
   const event = await eventService.getById(req.params.id);
 
   res.status(200).json({ event });
+});
+
+eventsRouter.put('/:id', requireAuth, requireAdmin, async (req, res) => {
+  const input = parseBody(updateEventSchema, req.body);
+  const event = await eventService.update(req.params.id, input);
+
+  res.status(200).json({ event });
+});
+
+eventsRouter.delete('/:id', requireAuth, requireAdmin, async (req, res) => {
+  await eventService.delete(req.params.id);
+
+  res.status(200).json({ message: 'Event deleted' });
 });

@@ -25,6 +25,12 @@ export const createEventSchema = z.object({
 
 export type CreateEventBody = z.infer<typeof createEventSchema>;
 
+export const updateEventSchema = createEventSchema
+  .partial()
+  .refine((body) => Object.keys(body).length > 0, {
+    message: 'Provide at least one field to update',
+  });
+
 export const listEventsSchema = z
   .object({
     includePast: z.enum(['true', 'false']).optional(),

@@ -60,6 +60,9 @@ export interface EventRepository {
   findById(id: string): Promise<EventRecord | null>;
   findUpcoming(filters: EventFilters, now: Date): Promise<EventRecord[]>;
   findAll(filters: EventFilters): Promise<EventRecord[]>;
+  update(id: string, input: Partial<NewEventInput>): Promise<EventRecord>;
+  delete(id: string): Promise<void>;
+  hasBookings(eventId: string): Promise<boolean>;
 }
 
 export interface EventFilters {

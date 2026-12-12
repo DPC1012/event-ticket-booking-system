@@ -6,6 +6,7 @@ import {
   type EventFilters,
   type EventRepository,
   type EventView,
+  type NewEventInput,
 } from './ports';
 
 export interface CreateEventInput {
@@ -26,6 +27,16 @@ export interface SearchEventsInput {
   dateTo?: string;
   minPrice?: number;
   maxPrice?: number;
+}
+
+export interface UpdateEventInput {
+  code?: string;
+  name?: string;
+  venue?: string;
+  category?: string;
+  dateTime?: string;
+  ticketPrice?: number;
+  seatsAvailable?: number;
 }
 
 export class EventService {
@@ -76,5 +87,34 @@ export class EventService {
     }
 
     return toEventView(event);
+  }
+
+  async update(id: string, input: UpdateEventInput): Promise<EventView> {
+    const data: Partial<NewEventInput> = {};
+
+    if (input.code !== undefined) data.code = normalizeEventCode(input.code);
+    if (input.name !== undefined) data.name = input.name.trim();
+    if (input.venue !== undefined) data.venue = input.venue.trim();
+    if (input.category !== undefined) data.category = input.category.trim();
+    if (input.dateTime !== undefined) data.dateTime = new Date(input.dateTime);
+    if (input.ticketPrice !== undefined) data.ticketPriceCents = toCents(input.ticketPrice);
+    if (input.seatsAvailable !== undefined) data.seatsAvailable = input.seatsAvailable;
+
+    const event = await this.events.update(id, data);
+    return toEventView(event);
+  }
+
+  async delete(id: string): Promise<void> {
+    const existing = await this.events.findById(id);
+
+    if (!existing) {
+      throw errors.notFound('Event not found');
+    }
+
+    if (await this.events.hasBookings(id)) {
+      throw errors.conflict('EVENT_HAS_BOOKINGS', 'Cannot delete an event that has bookings');
+    }
+
+    await this.events.delete(id);
   }
 }
