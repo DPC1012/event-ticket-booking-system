@@ -1,0 +1,90 @@
+{
+  "info": {
+    "id": "ses_d96e599c9ffek0AAbTbbF7HkzX",
+    "projectID": "d7d0101fd97e3c5f926b1633bfe1710474bd8951",
+    "cost": 0,
+    "tokens": {
+      "input": 6803,
+      "output": 23,
+      "reasoning": 66,
+      "cache": {
+        "read": 1536,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1797059667539,
+      "updated": 1797059671102,
+      "busy": 1797059668135,
+      "idle": 1797059671110
+    },
+    "title": "Greeting",
+    "location": {
+      "directory": "C:\\Users\\devar\\Desktop\\Incubyte"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_2691a665e001fJOGBwRQREPINJ",
+      "time": {
+        "created": 1797059668165
+      },
+      "text": "hello",
+      "files": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_2691a68d9001S0fihvecuEisjH",
+      "time": {
+        "created": 1797059668192,
+        "firstToken": 1797059670378,
+        "streamed": 1797059671099,
+        "completed": 1797059671102
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "deepseek-v4.1-flash-free",
+        "providerID": "opencode"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "The user just said \"hello\". This is a simple greeting. Per the using-superpowers skill, I should check if any skill applies. A greeting doesn't match any skill. No task. I should respond briefly and ask what they'd like to work on.\n\nI shouldn't invoke skills for a greeting. Just respond.",
+          "native": {
+            "reasoningField": "reasoning_content"
+          },
+          "time": {
+            "created": 1797059670381,
+            "completed": 1797059671092
+          }
+        },
+        {
+          "type": "text",
+          "text": "Hello! I'm ready to help. What would you like to work on today?"
+        }
+      ],
+      "finish": "stop",
+      "rawFinish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 6720,
+        "output": 19,
+        "reasoning": 66,
+        "cache": {
+          "read": 1152,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_2691a74460013p4mGHXGMvtV9Z",
+      "time": {
+        "created": 1797059671110
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

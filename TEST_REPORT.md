@@ -1,0 +1,62 @@
+# Test Report — Event Ticket Booking System
+
+Date: 12 December 2026
+
+## Environment
+
+- OS: Windows 11 (local runs), Ubuntu (CI)
+- Node.js v24.15.0, npm 12.0.2
+- Backend tests: PostgreSQL 16 via Docker Compose on `localhost:5433` (`incubyte_test`)
+- E2E: Playwright Chromium against a seeded local stack (backend `:3001`, frontend `:5173`)
+
+## Results
+
+| Suite | Command | Result |
+|---|---|---|
+| Backend unit/integration | `cd backend && npm run test:coverage` | **81 tests passed** (19 files) |
+| Backend coverage | (v8, `src/**`) | Lines **91.79%** (671/731), statements 91.79%, functions **98.41%** (62/63), branches **91.70%** (188/205) |
+| Backend lint / typecheck | `npm run lint`, `npm run typecheck` | Clean (0 errors) |
+| Frontend unit/integration | `cd frontend && npm test` | **48 tests passed** (11 files) |
+| Frontend lint / typecheck / build | `npm run lint`, `npm run typecheck`, `npm run build` | Typecheck and production build clean; lint reports 4 warnings only (see below) |
+| E2E journeys | `cd frontend && npm run e2e` | **2 passed** (user booking/cancel journey, admin management journey) |
+| E2E screenshots | `npx playwright test e2e/screenshots.spec.ts` | **1 passed** (produces the PNGs in `docs/screenshots/`) |
+
+## What the backend suite covers
+
+- Registration, login, JWT auth, `requireAuth`/`requireAdmin` guards, duplicate email, invalid input, no password-hash leakage.
+- Admin seed (create, idempotent password update).
+- Event creation: admin-only, unique codes (trimmed/uppercased), duplicate-code conflicts, money handling in integer cents.
+- Listing upcoming events, admin `includePast`, detail by id (including past events), and search filters (name, venue, category, date range, price range).
+- Event update and guarded delete: an event with any booking (confirmed or cancelled) returns `409 EVENT_HAS_BOOKINGS`.
+- Add seats: whole-number increments ≥ 1 only, invalid values leave seats unchanged.
+- Booking: integer ticket validation, capacity checks, past-event rejection, price snapshot at booking time, and seat counts unchanged on invalid requests.
+- My bookings and cancellation: owner-only, once-only, before event start, seat restoration, cancelled history retained.
+- Concurrency proofs: 20 parallel bookings against 5 seats produce exactly 5 bookings and 15 insufficient-seat errors with 0 seats left; 10 parallel cancels produce exactly 1 success and seats restored exactly once.
+
+Lowest-coverage backend areas (honest gaps): `errorHandler.ts` (44% — generic 500/unexpected-error branches are hard to trigger through the API), `server.ts` (0% — process entrypoint, exercised by running the server/E2E stack rather than unit tests), and parts of the Prisma repositories' error-translation branches.
+
+## What the frontend suite covers
+
+- Auth pages (validation, server errors, session persistence), route guards, and admin redirect for non-admins.
+- Events dashboard: loading/empty/error states, debounced search and filters sent to the search endpoint, sold-out/started disabled states.
+- Booking dialog: quantity validation, live total, successful POST once, server-error state staying open, focus trap, Escape close, and focus return to the trigger (keyboard test).
+- My Bookings: confirmed/cancelled states, cancel confirmation, server-error state.
+- Admin: create/edit forms with validation and server alerts, delete confirmation including the 409 bookings-conflict message, add-seats validation.
+- Accessibility: axe-core checks (all rules except `color-contrast`, which is unreliable under jsdom) for the login, register, dashboard, my-bookings, and admin pages assert no violations.
+
+Frontend lint warnings (non-blocking, acknowledged): fast-refresh export warnings in `AuthContext.tsx` and `ToastProvider.tsx`, a `setState`-in-effect warning in `AuthContext.tsx` (session bootstrap synchronising with `localStorage`), and a React Compiler memoisation warning for React Hook Form in `BookDialog.tsx`.
+
+## E2E coverage
+
+- User journey: register → browse/search → book 2 tickets (total verified) → My Bookings → cancel → seats restored on the dashboard.
+- Admin journey: sign in → create event → add 10 seats → edit name → book a seat → delete attempt blocked with the server's 409 message → create a second event → delete it successfully.
+- Screenshots spec regenerates every image in `docs/screenshots/` from the seeded stack.
+
+## Not covered / limitations
+
+- No payment processing, email delivery, or seat-selection map (not required by the assessment).
+- Backend tests run against a local Docker PostgreSQL, not the hosted Neon database; migrations are applied per run with `prisma migrate deploy`.
+- Frontend code coverage is not gated; backend coverage is reported but not threshold-enforced in CI.
+- Accessibility contrast is checked by token review, not by axe in a real browser (jsdom cannot compute contrast reliably).
+- CI (`.github/workflows/ci.yml`) was validated locally (YAML lint plus the same commands); it has not yet run on GitHub because the repository has no remote configured in this workspace.
+- Concurrency is proven with 20 parallel requests locally, not load-tested at scale.
