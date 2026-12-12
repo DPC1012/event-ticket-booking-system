@@ -44,3 +44,69 @@ export async function listEvents(
 
   return data.events
 }
+
+export interface EventInput {
+  code: string
+  name: string
+  venue: string
+  category: string
+  dateTime: string
+  ticketPrice: number
+  seatsAvailable: number
+}
+
+export type EventUpdate = Partial<EventInput>
+
+export async function listAdminEvents(token: string | null): Promise<Event[]> {
+  const data = await apiFetch<{ events: Event[] }>('/events?includePast=true', {}, token)
+
+  return data.events
+}
+
+export async function getEvent(id: string, token: string | null): Promise<Event> {
+  const data = await apiFetch<{ event: Event }>(`/events/${id}`, {}, token)
+
+  return data.event
+}
+
+export async function createEvent(input: EventInput, token: string | null): Promise<Event> {
+  const data = await apiFetch<{ event: Event }>(
+    '/events',
+    { method: 'POST', body: input },
+    token,
+  )
+
+  return data.event
+}
+
+export async function updateEvent(
+  id: string,
+  input: EventUpdate,
+  token: string | null,
+): Promise<Event> {
+  const data = await apiFetch<{ event: Event }>(
+    `/events/${id}`,
+    { method: 'PUT', body: input },
+    token,
+  )
+
+  return data.event
+}
+
+export async function deleteEvent(id: string, token: string | null): Promise<void> {
+  await apiFetch<{ message: string }>(`/events/${id}`, { method: 'DELETE' }, token)
+}
+
+export async function addSeats(
+  id: string,
+  seats: number,
+  token: string | null,
+): Promise<Event> {
+  const data = await apiFetch<{ event: Event }>(
+    `/events/${id}/add-seats`,
+    { method: 'POST', body: { seats } },
+    token,
+  )
+
+  return data.event
+}

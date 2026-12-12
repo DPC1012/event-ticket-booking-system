@@ -6,20 +6,13 @@ import { ProtectedRoute } from './auth/ProtectedRoute'
 import { AppLayout } from './layout/AppLayout'
 import { queryClient } from './lib/queryClient'
 import { ToastProvider } from './components/ToastProvider'
+import { AdminEventsPage } from './features/admin/AdminEventsPage'
+import { CreateEventPage, EditEventPage } from './features/admin/EventFormPage'
 import { EventsPage } from './features/events/EventsPage'
 import { MyBookingsPage } from './features/bookings/MyBookingsPage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { RegisterPage } from './pages/RegisterPage'
-
-function Placeholder() {
-  return (
-    <div>
-      <h1 className="text-4xl">What's on</h1>
-      <p className="mt-2 text-ink/70">The programme is being printed.</p>
-    </div>
-  )
-}
 
 export function App() {
   return (
@@ -37,7 +30,9 @@ export function App() {
                   <Route path="/bookings" element={<MyBookingsPage />} />
 
                   <Route element={<AdminRoute />}>
-                    <Route path="/admin/events" element={<Placeholder />} />
+                    <Route path="/admin/events" element={<AdminEventsPage />} />
+                    <Route path="/admin/events/new" element={<CreateEventPage />} />
+                    <Route path="/admin/events/:id/edit" element={<EditEventPage />} />
                   </Route>
                 </Route>
 
