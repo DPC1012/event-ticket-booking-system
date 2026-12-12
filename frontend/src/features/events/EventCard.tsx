@@ -1,6 +1,6 @@
 ﻿import type { Event } from '../../api/types'
 import { Button } from '../../components/Button'
-import { formatDateTime, formatDay, formatMoney, formatMonth, isStarted } from '../../lib/format'
+import { formatDateTime, formatMoney, isStarted } from '../../lib/format'
 
 export interface EventCardProps {
   event: Event
@@ -40,28 +40,16 @@ export function EventCard({ event, onBook }: EventCardProps) {
         />
 
         <div>
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex min-w-12 flex-col items-center rounded-sm bg-midnight/5 px-2 py-1 leading-none">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-midnight">
-                {formatMonth(event.dateTime)}
-              </span>
-              <span className="font-display text-2xl font-bold text-ink">
-                {formatDay(event.dateTime)}
-              </span>
-            </div>
-            <span className="inline-flex items-center rounded-sm bg-butter/30 px-2 py-0.5 text-xs font-semibold text-ink">
-              {event.category}
-            </span>
-          </div>
-
-          <h2 id={titleId} className="mt-3 text-xl">
+          <h2 id={titleId} className="text-xl">
             {event.name}
           </h2>
-          <p className="mt-1 text-sm text-ink/75">{event.venue}</p>
-          <p className="mt-1 text-sm text-ink/70">{formatDateTime(event.dateTime)}</p>
+          <p className="mt-1 text-sm text-ink/75">
+            {event.venue} · {formatDateTime(event.dateTime)}
+          </p>
+          <p className="mt-1 text-sm text-ink/70">{event.category}</p>
         </div>
 
-        <div className="mt-auto flex items-end justify-between gap-4 border-t border-dashed border-line pt-3">
+        <div className="mt-auto flex items-end justify-between gap-4 pt-1">
           <div>
             <p className="font-display text-lg font-semibold tabular-nums">
               {formatMoney(event.ticketPrice)}

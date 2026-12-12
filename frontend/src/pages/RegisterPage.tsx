@@ -47,7 +47,6 @@ export function RegisterPage() {
   return (
     <AuthShell
       title="Create account"
-      intro="One account for every show on the programme."
       footer={
         <>
           Already have an account?{' '}

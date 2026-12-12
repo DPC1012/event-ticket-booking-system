@@ -55,7 +55,7 @@ test('capture the main screens for the README', async ({ page }) => {
   await expect(page.getByText('Booked 2 seats for E2E Summer Night.')).toBeVisible();
 
   await page.getByRole('link', { name: 'Your tickets' }).click();
-  await expect(page.getByText('Confirmed', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Confirmed/)).toBeVisible();
   await page.getByRole('button', { name: 'Cancel booking' }).click();
   await expect(page.getByRole('heading', { name: 'Cancel this booking?' })).toBeVisible();
   await page.getByRole('button', { name: 'Yes, cancel booking' }).click();

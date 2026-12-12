@@ -39,9 +39,6 @@ export function EventsPage() {
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-4xl">What's on</h1>
-          <p className="mt-2 text-ink/70">
-            Concerts, conferences, sport and theatre. Pick a night and book your seats.
-          </p>
         </div>
         {showCount && (
           <p aria-live="polite" className="text-sm font-medium text-ink/70">

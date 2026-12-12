@@ -98,7 +98,7 @@ describe('MyBookingsPage', () => {
     expect(await screen.findByRole('heading', { name: 'Summer Night' })).toBeInTheDocument()
     expect(screen.getByText(/2 tickets/)).toBeInTheDocument()
     expect(screen.getByText('$51.00')).toBeInTheDocument()
-    expect(screen.getByText('Confirmed')).toBeInTheDocument()
+    expect(screen.getByText(/Confirmed/)).toBeInTheDocument()
     expect(screen.getByText('Cancelled')).toBeInTheDocument()
     expect(screen.getByText('Designing for Everyone')).toBeInTheDocument()
     expect(screen.getAllByRole('article')).toHaveLength(2)

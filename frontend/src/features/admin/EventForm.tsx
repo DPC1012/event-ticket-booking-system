@@ -107,11 +107,6 @@ export function EventForm({ mode, initial }: EventFormProps) {
   return (
     <div className="max-w-2xl">
       <h1 className="text-4xl">{mode === 'create' ? 'Create event' : 'Edit event'}</h1>
-      <p className="mt-2 text-ink/70">
-        {mode === 'create'
-          ? 'Add a night to the programme. Admin changes go live immediately.'
-          : `Editing ${initial?.code ?? 'event'}.`}
-      </p>
 
       <form className="mt-6 space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
         {serverError && (

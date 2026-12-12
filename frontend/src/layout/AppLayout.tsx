@@ -74,12 +74,6 @@ export function AppLayout() {
       >
         <Outlet />
       </main>
-
-      <footer className="border-t border-line">
-        <div className="mx-auto w-full max-w-[1180px] px-4 py-6 text-sm text-ink/70 sm:px-6 lg:px-8">
-          Turnstile — the front door to a small venue programme.
-        </div>
-      </footer>
     </div>
   )
 }

@@ -2,7 +2,6 @@
 import { Link } from 'react-router-dom'
 import { ApiError } from '../../api/client'
 import type { Booking } from '../../api/types'
-import { Badge } from '../../components/Badge'
 import { Button } from '../../components/Button'
 import { EmptyState } from '../../components/EmptyState'
 import { ErrorState } from '../../components/ErrorState'
@@ -42,16 +41,14 @@ function BookingCard({ booking, onCancel }: { booking: Booking; onCancel: (booki
 
       <div className="flex flex-1 flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            {cancelled ? (
-              <span className="stamp absolute right-4 top-4 text-xs text-ink/75 sm:right-5 sm:top-5">
-                Cancelled
-              </span>
-            ) : (
-              <Badge tone="success">Confirmed</Badge>
-            )}
-            <span className="text-xs text-ink/70">Booked {formatDate(booking.bookedAt)}</span>
-          </div>
+          {cancelled && (
+            <span className="stamp absolute right-4 top-4 text-xs text-ink/75 sm:right-5 sm:top-5">
+              Cancelled
+            </span>
+          )}
+          <p className="text-xs font-medium text-ink/70">
+            {cancelled ? '' : 'Confirmed · '}Booked {formatDate(booking.bookedAt)}
+          </p>
           <h2 id={titleId} className="mt-2 text-xl">
             {event?.name ?? 'Event'}
           </h2>
@@ -89,7 +86,6 @@ export function MyBookingsPage() {
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-4xl">Your tickets</h1>
-          <p className="mt-2 text-ink/70">Everything you have booked, including cancelled history.</p>
         </div>
         {!isPending && !isError && bookings.length > 0 && (
           <p aria-live="polite" className="text-sm font-medium text-ink/70">

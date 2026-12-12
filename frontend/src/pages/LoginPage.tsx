@@ -46,7 +46,6 @@ export function LoginPage() {
   return (
     <AuthShell
       title="Sign in"
-      intro="Pick up where you left off and get to your seats."
       footer={
         <>
           New here?{' '}

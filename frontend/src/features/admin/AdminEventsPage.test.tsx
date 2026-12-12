@@ -72,7 +72,7 @@ describe('AdminEventsPage', () => {
     expect(await screen.findByRole('heading', { name: 'Manage events' })).toBeInTheDocument()
     expect(await screen.findByRole('heading', { name: 'Summer Night' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Winter Gala' })).toBeInTheDocument()
-    expect(screen.getByText('Past')).toBeInTheDocument()
+    expect(screen.getByText(/Past/)).toBeInTheDocument()
     expect(screen.getByText('40 seats')).toBeInTheDocument()
   })
 

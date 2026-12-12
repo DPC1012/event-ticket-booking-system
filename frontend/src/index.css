@@ -61,30 +61,6 @@
     background-color: var(--color-paper);
   }
 
-  .filters-form > .filters-toggle-label::before {
-    content: "Show filters";
-  }
-
-  .filters-form:has(> .filters-toggle:checked) > .filters-toggle-label::before {
-    content: "Hide filters";
-  }
-
-  .filters-form:has(> .filters-toggle:checked) .disclosure-chevron {
-    transform: rotate(180deg);
-  }
-
-  @media (max-width: 1023px) {
-    .filters-form > .filters-toggle:not(:checked) ~ .filters-body {
-      display: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .disclosure-chevron {
-      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-  }
-
   .stamp {
     border: 2px solid currentColor;
     border-radius: 2px;

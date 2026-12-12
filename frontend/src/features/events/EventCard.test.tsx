@@ -22,7 +22,7 @@ describe('EventCard', () => {
     render(<EventCard event={baseEvent} />)
 
     expect(screen.getByRole('heading', { name: 'Summer Night' })).toBeInTheDocument()
-    expect(screen.getByText('Grand Hall')).toBeInTheDocument()
+    expect(screen.getByText(/Grand Hall/)).toBeInTheDocument()
     expect(screen.getByText('concert')).toBeInTheDocument()
     expect(screen.getByText('$25.50')).toBeInTheDocument()
     expect(screen.getByText(/Jun 1, 2027/)).toBeInTheDocument()

@@ -14,7 +14,7 @@ Every event in the product is a ticket, not a generic card. Cards carry a colour
 | `--color-paper` | `#F3F2ED` | Page background, card body |
 | `--color-ink` | `#16211F` | Body text, headings |
 | `--color-flamingo` | `#E85D75` | Booking actions, focus rings, live accents |
-| `--color-butter` | `#F2C14E` | Seat counts, price highlights, admin tags |
+| `--color-butter` | `#F2C14E` | Text selection |
 | `--color-line` | `#D8D5CC` | Hairline borders, perforations, dividers |
 
 Derived tints are mixed from these, never invented: `midnight/8` for hover washes, `ink/60` for secondary text, `flamingo/12` for error surfaces.
@@ -45,7 +45,7 @@ A 12-column container, max width 1180px, left-aligned throughout. Events use a s
 └──────────────┴─────────────────────────────────────────────┘
 ```
 
-The stub card: a 10px midnight spine on the left with the code rotated 90°, a dashed perforation at the spine boundary, then date block, name, venue, price, seats, and the Book button anchored to the bottom. The notch sits on the perforation line, vertically centred.
+The stub card: a 10px midnight spine on the left with the code rotated 90°, a dashed perforation at the spine boundary, then name, venue and date (stated once), category as plain text, price, seats, and the Book button anchored to the bottom. Notches sit on the perforation line at the top and bottom edges. Auth pages are a wordmark bar plus the form only — no marketing panel, tagline, or intro copy. Page headings carry no intro paragraph; each fact is stated once, next to the control it belongs to (seat availability lives in the booking field hint, not repeated in the dialog header).
 
 Your tickets: full-width stubs stacked with 12px gaps. Cancelled stubs lose the spine colour, gain a rotated "Cancelled" stamp, and keep their history.
 

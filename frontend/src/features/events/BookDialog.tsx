@@ -61,15 +61,11 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
 
   return (
     <Dialog onClose={onClose} labelledBy="book-dialog-title">
-      <p className="text-xs font-semibold text-ink/70">{event.code}</p>
-      <h2 id="book-dialog-title" className="mt-1 text-2xl">
+      <h2 id="book-dialog-title" className="text-2xl">
         Book seats — {event.name}
       </h2>
       <p className="mt-1 text-sm text-ink/70">
         {formatDateTime(event.dateTime)} · {event.venue}
-      </p>
-      <p className="mt-1 text-sm text-ink/70">
-        {event.seatsAvailable === 1 ? '1 seat left' : `${event.seatsAvailable} seats left`}
       </p>
 
       <form className="mt-5 space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
@@ -94,12 +90,9 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
           {...register('tickets', { valueAsNumber: true })}
         />
 
-        <div className="flex items-center justify-between rounded-sm bg-midnight/5 px-3 py-2.5">
-          <span className="text-sm text-ink/70">Payable now</span>
-          <p aria-live="polite" className="font-display text-lg font-semibold tabular-nums">
-            Total {formatMoney(total)}
-          </p>
-        </div>
+        <p aria-live="polite" className="text-right font-display text-lg font-semibold tabular-nums">
+          Total {formatMoney(total)}
+        </p>
 
         {safeTickets > event.seatsAvailable && (
           <p role="alert" className="text-sm font-medium text-[#A3203A]">

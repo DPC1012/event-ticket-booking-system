@@ -35,7 +35,7 @@ test('admin journey: create, add seats, edit, guarded delete, delete', async ({ 
   await page.getByRole('link', { name: 'Manage events' }).click();
   await expect(page.getByRole('heading', { name: 'Manage events' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'E2E Winter Gala' })).toBeVisible();
-  await expect(page.getByText('Past', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Past/)).toBeVisible();
 
   await page.getByRole('link', { name: 'Create event' }).click();
   await expect(page.getByRole('heading', { name: 'Create event' })).toBeVisible();

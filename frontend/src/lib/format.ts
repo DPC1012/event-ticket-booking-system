@@ -20,16 +20,6 @@ const dateOnly = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
 })
 
-const dayOnly = new Intl.DateTimeFormat('en-US', {
-  day: 'numeric',
-  timeZone: 'UTC',
-})
-
-const monthOnly = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  timeZone: 'UTC',
-})
-
 export function formatMoney(amount: number): string {
   return currency.format(amount)
 }
@@ -40,14 +30,6 @@ export function formatDateTime(iso: string): string {
 
 export function formatDate(iso: string): string {
   return dateOnly.format(new Date(iso))
-}
-
-export function formatDay(iso: string): string {
-  return dayOnly.format(new Date(iso))
-}
-
-export function formatMonth(iso: string): string {
-  return monthOnly.format(new Date(iso))
 }
 
 export function isStarted(iso: string, now: number = Date.now()): boolean {

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { EventFilters } from '../../api/events'
 import { Button } from '../../components/Button'
 import { Field } from '../../components/Field'
@@ -11,6 +12,8 @@ interface SearchFiltersProps {
 }
 
 export function SearchFilters({ value, onChange, onReset }: SearchFiltersProps) {
+  const [open, setOpen] = useState(false)
+
   function update(field: keyof EventFilters, next: string) {
     onChange({ ...value, [field]: next })
   }
@@ -18,7 +21,7 @@ export function SearchFilters({ value, onChange, onReset }: SearchFiltersProps) 
   return (
     <form
       aria-label="Filters"
-      className="filters-form space-y-4 rounded-sm border border-line bg-white/50 p-4 sm:p-5"
+      className="space-y-4"
       onSubmit={(event) => event.preventDefault()}
     >
       <div className="flex items-center justify-between">
@@ -28,19 +31,16 @@ export function SearchFilters({ value, onChange, onReset }: SearchFiltersProps) 
         </Button>
       </div>
 
-      <input
-        id="filters-toggle"
-        type="checkbox"
-        aria-label="Show or hide filters"
-        className="filters-toggle peer sr-only"
-      />
-      <label
-        htmlFor="filters-toggle"
-        className="filters-toggle-label flex min-h-11 cursor-pointer items-center justify-between text-sm font-semibold text-midnight outline-offset-2 peer-focus-visible:outline-3 peer-focus-visible:outline-flamingo lg:hidden"
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+        className="flex min-h-11 w-full items-center justify-between text-sm font-semibold text-midnight lg:hidden"
       >
+        {open ? 'Hide filters' : 'Show filters'}
         <svg
           aria-hidden="true"
-          className="disclosure-chevron h-4 w-4 shrink-0"
+          className={`h-4 w-4 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -50,13 +50,12 @@ export function SearchFilters({ value, onChange, onReset }: SearchFiltersProps) 
         >
           <path d="m6 9 6 6 6-6" />
         </svg>
-      </label>
+      </button>
 
-      <div className="filters-body mt-4 space-y-4">
+      <div className={`mt-4 space-y-4 ${open ? 'block' : 'hidden'} lg:block`}>
           <Field
             label="Name"
             type="search"
-            placeholder="Search by event name"
             value={value.name ?? ''}
             onChange={(event) => update('name', event.target.value)}
           />
@@ -64,7 +63,6 @@ export function SearchFilters({ value, onChange, onReset }: SearchFiltersProps) 
           <Field
             label="Venue"
             type="search"
-            placeholder="Search by venue"
             value={value.venue ?? ''}
             onChange={(event) => update('venue', event.target.value)}
           />
