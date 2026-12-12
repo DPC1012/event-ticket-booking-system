@@ -52,10 +52,10 @@ function BookingCard({ booking, onCancel }: { booking: Booking; onCancel: (booki
             {event?.name ?? 'Event'}
           </h2>
           <p className="mt-1 text-sm text-ink/70">
-            {event ? `${event.venue} Â· ${formatDateTime(event.dateTime)}` : 'Event details unavailable'}
+            {event ? `${event.venue} · ${formatDateTime(event.dateTime)}` : 'Event details unavailable'}
           </p>
           <p className="mt-1 text-sm text-ink/70">
-            {booking.tickets === 1 ? '1 ticket' : `${booking.tickets} tickets`} Â·{' '}
+            {booking.tickets === 1 ? '1 ticket' : `${booking.tickets} tickets`} ·{' '}
             <span className="font-semibold text-ink">{formatMoney(booking.totalPrice)}</span>
           </p>
           {cancelled && (

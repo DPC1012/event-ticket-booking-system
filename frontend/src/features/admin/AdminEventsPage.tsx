@@ -42,7 +42,7 @@ function AdminEventRow({
           {event.name}
         </h2>
         <p className="mt-1 text-sm text-ink/70">
-          {event.venue} Â· {formatDateTime(event.dateTime)}
+          {event.venue} · {formatDateTime(event.dateTime)}
         </p>
         <div className="mt-1 flex flex-wrap gap-x-4 text-sm text-ink/70">
           <span>{formatMoney(event.ticketPrice)}</span>
