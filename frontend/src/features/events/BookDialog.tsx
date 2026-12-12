@@ -40,7 +40,15 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
   const tickets = watch('tickets')
   const safeTickets = Number.isFinite(tickets) ? Math.max(0, Math.floor(tickets)) : 0
   const overLimit = safeTickets > event.seatsAvailable
-  const validQuantity = safeTickets >= 1 && !overLimit
+  const quantityError = !Number.isFinite(tickets) || tickets < 1
+    ? 'Book at least one seat'
+    : !Number.isInteger(tickets)
+      ? 'Choose a whole number of seats'
+      : overLimit
+        ? `Only ${event.seatsAvailable} ${event.seatsAvailable === 1 ? 'seat' : 'seats'} left.`
+        : undefined
+  const validQuantity =
+    Number.isFinite(tickets) && Number.isInteger(tickets) && tickets >= 1 && !overLimit
   const total = event.ticketPrice * safeTickets
   const pending = isSubmitting || mutation.isPending
   const serverError =
@@ -87,12 +95,7 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
           max={event.seatsAvailable}
           step={1}
           inputMode="numeric"
-          error={
-            errors.tickets?.message ??
-            (overLimit
-              ? `Only ${event.seatsAvailable} ${event.seatsAvailable === 1 ? 'seat' : 'seats'} left.`
-              : undefined)
-          }
+          error={errors.tickets?.message ?? quantityError}
           hint={`Up to ${event.seatsAvailable} ${event.seatsAvailable === 1 ? 'seat' : 'seats'} per booking.`}
           {...register('tickets', { valueAsNumber: true })}
         />
@@ -112,7 +115,7 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
           <Button
             type="submit"
             aria-label={`Book ${safeTickets} ${safeTickets === 1 ? 'seat' : 'seats'}`}
-            disabled={pending || unavailable || overLimit}
+            disabled={pending || unavailable || !validQuantity}
           >
             {pending
               ? 'Booking…'

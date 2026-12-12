@@ -16,7 +16,7 @@ Every event in the product is a ticket, not a generic card. Cards carry a colour
 | `--color-flamingo` | `#D6455F` | Focus rings, live accents, error tints |
 | `--color-butter` | `#F2C14E` | Text selection, active navigation text |
 | `--color-line` | `#D8D5CC` | Hairline borders, perforations, dividers |
-| `--color-error` | `#A3203A` | Field errors, sold-out and over-limit messages |
+| `--color-error` | `#A3203A` | Field errors, sold-out and over-limit messages, destructive actions |
 
 Derived tints are mixed from these, never invented: `midnight/8` for hover washes, `ink/60` for secondary text, `flamingo/12` for error surfaces.
 

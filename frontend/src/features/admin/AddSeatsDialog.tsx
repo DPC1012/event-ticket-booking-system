@@ -49,7 +49,8 @@ export function AddSeatsDialog({ event, onClose }: AddSeatsDialogProps) {
         Add seats
       </h2>
       <p className="mt-2 text-ink/70">
-        {event.name} has {event.seatsAvailable} seats available.
+        {event.name} has {event.seatsAvailable}{' '}
+        {event.seatsAvailable === 1 ? 'seat' : 'seats'} available.
       </p>
 
       <form className="mt-5 space-y-4" onSubmit={onSubmit} noValidate>

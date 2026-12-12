@@ -145,9 +145,30 @@ describe('BookDialog', () => {
 
     await browser.clear(seatsInput())
     await browser.type(seatsInput(), '0')
-    await browser.click(submitButton())
 
     expect(await screen.findByText('Book at least one seat')).toBeInTheDocument()
+    expect(submitButton()).toBeDisabled()
+    expect(posted).toBe(0)
+  })
+
+  it('refuses a fractional quantity without calling the API', async () => {
+    const browser = userEvent.setup()
+    let posted = 0
+
+    server.use(
+      http.post('*/api/events/event-1/book', () => {
+        posted += 1
+        return HttpResponse.json({ booking: {} }, { status: 201 })
+      }),
+    )
+
+    renderDialog()
+
+    await browser.clear(seatsInput())
+    await browser.type(seatsInput(), '1.5')
+
+    expect(await screen.findByText('Choose a whole number of seats')).toBeInTheDocument()
+    expect(submitButton()).toBeDisabled()
     expect(posted).toBe(0)
   })
 

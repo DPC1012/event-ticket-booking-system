@@ -35,11 +35,8 @@ export function EventCard({ event, onBook, style }: EventCardProps) {
       style={style}
       className="stub-enter flex overflow-hidden rounded-sm border border-line bg-white/70"
     >
-      <div
-        aria-hidden="true"
-        className="flex w-11 shrink-0 items-center justify-center bg-midnight py-4 text-paper"
-      >
-        <span className="rotate-180 font-display text-[11px] font-semibold tracking-[0.18em] break-all [writing-mode:vertical-rl]">
+      <div aria-hidden="true" className="relative w-11 shrink-0 overflow-hidden bg-midnight text-paper">
+        <span className="absolute inset-y-3 left-1/2 flex -translate-x-1/2 rotate-180 items-center justify-center overflow-hidden font-display text-[11px] font-semibold whitespace-nowrap tracking-[0.18em] [text-overflow:ellipsis] [writing-mode:vertical-rl]">
           {event.code}
         </span>
       </div>

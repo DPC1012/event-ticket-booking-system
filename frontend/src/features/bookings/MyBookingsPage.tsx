@@ -30,11 +30,11 @@ function BookingCard({ booking, onCancel }: { booking: Booking; onCancel: (booki
     >
       <div
         aria-hidden="true"
-        className={`flex w-11 shrink-0 items-center justify-center py-4 ${
+        className={`relative w-11 shrink-0 overflow-hidden ${
           cancelled ? 'bg-ink/25 text-paper' : 'bg-midnight text-paper'
         }`}
       >
-        <span className="rotate-180 font-display text-[11px] font-semibold tracking-[0.18em] [writing-mode:vertical-rl]">
+        <span className="absolute inset-y-3 left-1/2 flex -translate-x-1/2 rotate-180 items-center justify-center overflow-hidden font-display text-[11px] font-semibold whitespace-nowrap tracking-[0.18em] [text-overflow:ellipsis] [writing-mode:vertical-rl]">
           {event?.code ?? 'TICKET'}
         </span>
       </div>
