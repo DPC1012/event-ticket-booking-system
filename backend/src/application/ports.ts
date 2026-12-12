@@ -1,4 +1,4 @@
-import type { Role } from '@prisma/client';
+import type { BookingStatus, Role } from '@prisma/client';
 import { fromCents } from '../domain/money';
 
 export interface UserRecord {
@@ -79,4 +79,40 @@ export interface EventFilters {
 export function toEventView(event: EventRecord): EventView {
   const { ticketPriceCents, ...rest } = event;
   return { ...rest, ticketPrice: fromCents(ticketPriceCents) };
+}
+
+export interface BookingRecord {
+  id: string;
+  userId: string;
+  eventId: string;
+  tickets: number;
+  totalPriceCents: number;
+  bookedAt: Date;
+  status: BookingStatus;
+  event?: EventRecord;
+}
+
+export type BookingView = Omit<BookingRecord, 'totalPriceCents' | 'event'> & {
+  totalPrice: number;
+  event?: EventView;
+};
+
+export interface BookTicketsInput {
+  userId: string;
+  eventId: string;
+  tickets: number;
+  now: Date;
+}
+
+export interface BookingRepository {
+  bookAtomically(input: BookTicketsInput): Promise<BookingRecord>;
+}
+
+export function toBookingView(booking: BookingRecord): BookingView {
+  const { totalPriceCents, event, ...rest } = booking;
+  return {
+    ...rest,
+    totalPrice: fromCents(totalPriceCents),
+    ...(event ? { event: toEventView(event) } : {}),
+  };
 }

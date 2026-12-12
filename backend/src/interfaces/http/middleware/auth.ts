@@ -1,9 +1,10 @@
 import type { NextFunction, Request, Response } from 'express';
+import type { ParamsDictionary } from 'express-serve-static-core';
 import type { Role } from '@prisma/client';
 import { errors } from '../../../domain/errors';
 import { verifyToken } from '../../../infrastructure/security/jwt';
 
-export interface AuthRequest extends Request {
+export interface AuthRequest<P extends ParamsDictionary = ParamsDictionary> extends Request<P> {
   user?: { id: string; role: Role };
 }
 

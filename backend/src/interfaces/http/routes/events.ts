@@ -1,7 +1,8 @@
 import { Router } from 'express';
-import { eventService } from '../../../container';
+import { bookingService, eventService } from '../../../container';
 import { errors } from '../../../domain/errors';
 import { AuthRequest, requireAdmin, requireAuth } from '../middleware/auth';
+import { bookTicketsSchema } from '../schemas/booking';
 import {
   addSeatsSchema,
   createEventSchema,
@@ -63,4 +64,11 @@ eventsRouter.post('/:id/add-seats', requireAuth, requireAdmin, async (req, res) 
   const event = await eventService.addSeats(req.params.id, seats);
 
   res.status(200).json({ event });
+});
+
+eventsRouter.post('/:id/book', requireAuth, async (req: AuthRequest<{ id: string }>, res) => {
+  const { tickets } = parseBody(bookTicketsSchema, req.body);
+  const booking = await bookingService.book(req.user!.id, req.params.id, tickets);
+
+  res.status(201).json({ booking });
 });
