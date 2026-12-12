@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll } from 'vitest'
+import { queryClient } from '../lib/queryClient'
 import { server } from './server'
 
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
@@ -8,6 +9,7 @@ beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 afterEach(() => {
   cleanup()
   server.resetHandlers()
+  queryClient.clear()
   localStorage.clear()
 })
 

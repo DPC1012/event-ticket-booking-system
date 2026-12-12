@@ -5,6 +5,7 @@ import { AuthProvider } from './auth/AuthContext'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { AppLayout } from './layout/AppLayout'
 import { queryClient } from './lib/queryClient'
+import { EventsPage } from './features/events/EventsPage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { RegisterPage } from './pages/RegisterPage'
@@ -28,9 +29,9 @@ export function App() {
             <Route path="/register" element={<RegisterPage />} />
 
             <Route element={<AppLayout />}>
-              <Route index element={<Placeholder />} />
-
               <Route element={<ProtectedRoute />}>
+                <Route index element={<EventsPage />} />
+
                 <Route element={<AdminRoute />}>
                   <Route path="/admin/events" element={<Placeholder />} />
                 </Route>
