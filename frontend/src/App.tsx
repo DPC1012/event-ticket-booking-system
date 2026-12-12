@@ -7,6 +7,7 @@ import { AppLayout } from './layout/AppLayout'
 import { queryClient } from './lib/queryClient'
 import { ToastProvider } from './components/ToastProvider'
 import { EventsPage } from './features/events/EventsPage'
+import { MyBookingsPage } from './features/bookings/MyBookingsPage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { RegisterPage } from './pages/RegisterPage'
@@ -33,6 +34,7 @@ export function App() {
               <Route element={<AppLayout />}>
                 <Route element={<ProtectedRoute />}>
                   <Route index element={<EventsPage />} />
+                  <Route path="/bookings" element={<MyBookingsPage />} />
 
                   <Route element={<AdminRoute />}>
                     <Route path="/admin/events" element={<Placeholder />} />
