@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ApiError } from '../../api/client'
 import type { Event } from '../../api/types'
@@ -38,11 +38,11 @@ function AdminEventRow({
           {started && <Badge tone="muted">Past</Badge>}
           {event.seatsAvailable === 0 && <Badge tone="danger">Sold out</Badge>}
         </div>
-        <h3 id={titleId} className="mt-2 text-xl">
+        <h2 id={titleId} className="mt-2 text-xl">
           {event.name}
-        </h3>
+        </h2>
         <p className="mt-1 text-sm text-ink/70">
-          {event.venue} · {formatDateTime(event.dateTime)}
+          {event.venue} Â· {formatDateTime(event.dateTime)}
         </p>
         <div className="mt-1 flex flex-wrap gap-x-4 text-sm text-ink/70">
           <span>{formatMoney(event.ticketPrice)}</span>
@@ -145,3 +145,4 @@ export function AdminEventsPage() {
     </div>
   )
 }
+

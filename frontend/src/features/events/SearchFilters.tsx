@@ -54,7 +54,7 @@ export function SearchFilters({ value, onChange, onReset }: SearchFiltersProps) 
           placeholder="concert, theatre…"
           value={value.category ?? ''}
           onChange={(event) => update('category', event.target.value)}
-          className="w-full rounded-sm border border-line bg-white/70 px-3 py-2.5 text-ink placeholder:text-ink/40 focus:border-midnight focus:outline-none"
+          className="w-full rounded-sm border border-line bg-white/70 px-3 py-2.5 text-ink placeholder:text-ink/60 focus:border-midnight focus:outline-none"
         />
         <datalist id="category-suggestions">
           {categorySuggestions.map((category) => (

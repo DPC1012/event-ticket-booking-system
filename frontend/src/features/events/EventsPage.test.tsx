@@ -119,6 +119,30 @@ describe('EventsPage', () => {
     expect(await screen.findByRole('heading', { name: 'Summer Night' })).toBeInTheDocument()
   })
 
+  it('opens the booking dialog from the keyboard and returns focus on Escape', async () => {
+    const browser = userEvent.setup()
+    server.use(http.get('*/api/events', () => HttpResponse.json({ events: [events[0]] })))
+
+    renderDashboard()
+
+    const book = await screen.findByRole('button', { name: 'Book seats' })
+    book.focus()
+    await browser.keyboard('{Enter}')
+
+    expect(
+      await screen.findByRole('heading', { name: /Book seats — Summer Night/ }),
+    ).toBeInTheDocument()
+
+    await browser.keyboard('{Escape}')
+
+    await waitFor(() =>
+      expect(
+        screen.queryByRole('heading', { name: /Book seats — Summer Night/ }),
+      ).not.toBeInTheDocument(),
+    )
+    await waitFor(() => expect(book).toHaveFocus())
+  })
+
   it('sends every filter to the search endpoint', async () => {
     const browser = userEvent.setup()
     const searchUrls: URL[] = []

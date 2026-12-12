@@ -1,4 +1,4 @@
-import type { Event } from '../../api/types'
+﻿import type { Event } from '../../api/types'
 import { Button } from '../../components/Button'
 import { formatDateTime, formatDay, formatMoney, formatMonth, isStarted } from '../../lib/format'
 
@@ -53,17 +53,17 @@ export function EventCard({ event, onBook }: EventCardProps) {
             </span>
           </div>
 
-          <h3 id={titleId} className="mt-3 text-xl">
+          <h2 id={titleId} className="mt-3 text-xl">
             {event.name}
-          </h3>
+          </h2>
           <p className="mt-1 text-sm text-ink/75">{event.venue}</p>
-          <p className="mt-1 text-sm text-ink/55">{formatDateTime(event.dateTime)}</p>
+          <p className="mt-1 text-sm text-ink/70">{formatDateTime(event.dateTime)}</p>
         </div>
 
         <div className="mt-auto flex items-end justify-between gap-4 border-t border-dashed border-line pt-3">
           <div>
             <p className="font-display text-lg font-semibold">{formatMoney(event.ticketPrice)}</p>
-            <p className={`text-sm ${soldOut ? 'font-medium text-[#A3203A]' : 'text-ink/60'}`}>
+            <p className={`text-sm ${soldOut ? 'font-medium text-[#A3203A]' : 'text-ink/70'}`}>
               {soldOut ? 'Sold out' : `${event.seatsAvailable} seats left`}
             </p>
           </div>
@@ -81,3 +81,4 @@ export function EventCard({ event, onBook }: EventCardProps) {
     </article>
   )
 }
+

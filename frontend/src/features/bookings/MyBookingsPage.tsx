@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ApiError } from '../../api/client'
 import type { Booking } from '../../api/types'
@@ -46,20 +46,20 @@ function BookingCard({ booking, onCancel }: { booking: Booking; onCancel: (booki
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={cancelled ? 'muted' : 'success'}>{cancelled ? 'Cancelled' : 'Confirmed'}</Badge>
-            <span className="text-xs text-ink/55">Booked {formatDate(booking.bookedAt)}</span>
+            <span className="text-xs text-ink/70">Booked {formatDate(booking.bookedAt)}</span>
           </div>
-          <h3 id={titleId} className="mt-2 text-xl">
+          <h2 id={titleId} className="mt-2 text-xl">
             {event?.name ?? 'Event'}
-          </h3>
+          </h2>
           <p className="mt-1 text-sm text-ink/70">
-            {event ? `${event.venue} · ${formatDateTime(event.dateTime)}` : 'Event details unavailable'}
+            {event ? `${event.venue} Â· ${formatDateTime(event.dateTime)}` : 'Event details unavailable'}
           </p>
           <p className="mt-1 text-sm text-ink/70">
-            {booking.tickets === 1 ? '1 ticket' : `${booking.tickets} tickets`} ·{' '}
+            {booking.tickets === 1 ? '1 ticket' : `${booking.tickets} tickets`} Â·{' '}
             <span className="font-semibold text-ink">{formatMoney(booking.totalPrice)}</span>
           </p>
           {cancelled && (
-            <p className="mt-2 text-sm text-ink/55">Seats returned to the pool.</p>
+            <p className="mt-2 text-sm text-ink/70">Seats returned to the pool.</p>
           )}
         </div>
 
@@ -86,7 +86,7 @@ export function MyBookingsPage() {
           <p className="mt-2 text-ink/70">Everything you have booked, including cancelled history.</p>
         </div>
         {!isPending && !isError && bookings.length > 0 && (
-          <p aria-live="polite" className="text-sm font-medium text-ink/60">
+          <p aria-live="polite" className="text-sm font-medium text-ink/70">
             {bookings.length === 1 ? '1 booking' : `${bookings.length} bookings`}
           </p>
         )}
@@ -130,3 +130,4 @@ export function MyBookingsPage() {
     </div>
   )
 }
+

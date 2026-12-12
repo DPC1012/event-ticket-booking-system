@@ -61,14 +61,14 @@ export function BookDialog({ event, onClose }: BookDialogProps) {
 
   return (
     <Dialog onClose={onClose} labelledBy="book-dialog-title">
-      <p className="text-xs font-semibold text-ink/55">{event.code}</p>
+      <p className="text-xs font-semibold text-ink/70">{event.code}</p>
       <h2 id="book-dialog-title" className="mt-1 text-2xl">
         Book seats — {event.name}
       </h2>
       <p className="mt-1 text-sm text-ink/70">
         {formatDateTime(event.dateTime)} · {event.venue}
       </p>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         {event.seatsAvailable === 1 ? '1 seat left' : `${event.seatsAvailable} seats left`}
       </p>
 

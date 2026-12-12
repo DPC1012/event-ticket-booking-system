@@ -44,7 +44,7 @@ export function EventsPage() {
           </p>
         </div>
         {showCount && (
-          <p aria-live="polite" className="text-sm font-medium text-ink/60">
+          <p aria-live="polite" className="text-sm font-medium text-ink/70">
             {countLabel}
           </p>
         )}

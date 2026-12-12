@@ -7,7 +7,7 @@ const tones: Record<Tone, string> = {
   butter: 'bg-butter/30 text-ink',
   success: 'bg-midnight/10 text-midnight',
   danger: 'bg-flamingo/15 text-[#A3203A]',
-  muted: 'bg-ink/10 text-ink/60',
+  muted: 'bg-ink/10 text-ink/75',
 }
 
 export function Badge({ children, tone = 'neutral' }: { children: ReactNode; tone?: Tone }) {

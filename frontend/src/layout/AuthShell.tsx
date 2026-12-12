@@ -26,7 +26,7 @@ export function AuthShell({ title, intro, children, footer }: AuthShellProps) {
           </p>
         </div>
 
-        <p className="mt-6 text-xs text-paper/50 lg:mt-0">A small venue programme.</p>
+        <p className="mt-6 text-xs text-paper/70 lg:mt-0">A small venue programme.</p>
       </aside>
 
       <main className="flex items-center justify-center px-4 py-10 sm:px-8 lg:py-16">

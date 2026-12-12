@@ -12,6 +12,13 @@ export function AppLayout() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-paper focus:px-4 focus:py-2 focus:font-semibold focus:text-ink"
+      >
+        Skip to content
+      </a>
+
       <header className="bg-midnight text-paper">
         <div className="mx-auto flex w-full max-w-[1180px] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-4 sm:px-6 lg:px-8">
           <Link to="/" className="font-display text-2xl font-bold tracking-tight">
@@ -60,12 +67,16 @@ export function AppLayout() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1180px] flex-1 px-4 py-8 sm:px-6 lg:px-8">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-[1180px] flex-1 px-4 py-8 outline-none sm:px-6 lg:px-8"
+      >
         <Outlet />
       </main>
 
       <footer className="border-t border-line">
-        <div className="mx-auto w-full max-w-[1180px] px-4 py-6 text-sm text-ink/60 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1180px] px-4 py-6 text-sm text-ink/70 sm:px-6 lg:px-8">
           Turnstile — the front door to a small venue programme.
         </div>
       </footer>
