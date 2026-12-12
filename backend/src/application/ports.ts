@@ -104,8 +104,16 @@ export interface BookTicketsInput {
   now: Date;
 }
 
+export interface CancelBookingInput {
+  bookingId: string;
+  userId: string;
+  now: Date;
+}
+
 export interface BookingRepository {
   bookAtomically(input: BookTicketsInput): Promise<BookingRecord>;
+  findByUser(userId: string): Promise<BookingRecord[]>;
+  cancelAtomically(input: CancelBookingInput): Promise<BookingRecord>;
 }
 
 export function toBookingView(booking: BookingRecord): BookingView {
