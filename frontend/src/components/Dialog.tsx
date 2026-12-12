@@ -76,7 +76,7 @@ export function Dialog({ open = true, onClose, labelledBy, children }: DialogPro
           onClose()
         }
       }}
-      className="w-[min(92vw,520px)] rounded-sm border border-line bg-paper p-0 text-ink shadow-2xl backdrop:bg-midnight/45"
+      className="m-auto max-h-[90dvh] w-[min(92vw,520px)] overflow-y-auto rounded-sm border border-line bg-paper p-0 text-ink shadow-2xl backdrop:bg-midnight/45"
     >
       <div className="p-5 sm:p-6">{children}</div>
     </dialog>
