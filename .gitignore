@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+.agent/
+.agents/
+.claude/
+.gemini/
+.impeccable/
+.opencode/
+.superpowers/
+*.log
