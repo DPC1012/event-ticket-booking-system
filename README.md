@@ -2,6 +2,13 @@
 
 A full-stack event ticket booking application ("Turnstile") built for the Incubyte TDD assessment. Users browse upcoming events, search and filter them, book seats, and manage their bookings. Admins manage the whole programme: create, edit, and delete events, and add seats.
 
+## Live demo
+
+- **App**: https://event-ticket-booking-system-mauve.vercel.app
+- **API**: https://incubyte-events-api.onrender.com — `GET /health` returns `{"status":"ok"}`
+
+The free Render service sleeps after ~15 minutes idle; the first request afterwards can take up to a minute. A scheduled GitHub Actions workflow pings `/health` every 10 minutes to keep it warm.
+
 ## Features
 
 - **Accounts**: registration and login with bcrypt-hashed passwords and JWT bearer tokens; role-based access (`USER` / `ADMIN`).

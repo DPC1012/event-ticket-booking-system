@@ -61,5 +61,17 @@ Frontend lint warnings (non-blocking, acknowledged): fast-refresh export warning
 - Backend tests run against a local Docker PostgreSQL, not the hosted Neon database; migrations are applied per run with `prisma migrate deploy`.
 - Frontend code coverage is not gated; backend coverage is reported but not threshold-enforced in CI.
 - Accessibility contrast is checked by token review, not by axe in a real browser (jsdom cannot compute contrast reliably).
-- CI (`.github/workflows/ci.yml`) runs on GitHub Actions for every push to `main` (backend, frontend, and E2E jobs).
+- CI (`.github/workflows/ci.yml`) runs on GitHub Actions for every push to `main` (backend, frontend, and E2E jobs; on pushes to `main` those gate the Render and Vercel deploy jobs, which stay skipped on pull requests).
 - Concurrency is proven with 20 parallel requests locally, not load-tested at scale.
+
+## Deployment and CD verification (2026-12-13)
+
+Production hosting (free tiers): React SPA on Vercel, Express API on Render, PostgreSQL on Neon. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+- PR gate: on PR #1 (runs 49103693241 and 49105176416) Backend/Frontend/E2E passed and both deploy jobs were `skipped`.
+- Merge to `main`: run 49108944904 — all three suites passed, then `Deploy backend` and `Deploy frontend` succeeded. Deploy jobs run only on `main` after E2E, pinned to the tested commit.
+- Frontend env fix: run 49109485642 — the Vercel `VITE_API_BASE_URL` variable is marked Sensitive, so `vercel pull` wrote the literal placeholder `[SENSITIVE]` into `.env.production.local` and the first production bundle baked that in as the API base. The workflow now rewrites `VITE_API_BASE_URL` from the public `BACKEND_URL` variable after pull; the redeployed bundle contains `https://incubyte-events-api.onrender.com/api` and no `localhost:3000`.
+- Live API journey (direct calls against the Render service): register → 201; list upcoming events → 200 (3 events); book 1 ticket → 201 `CONFIRMED` with the total taken from the event price; My Bookings → 200; cancel → 200 `CANCELLED`; event seats restored; the cancelled booking remains in history with status `CANCELLED`.
+- Live browser journey (Playwright against the Vercel deployment): register through the UI → dashboard; book 1 seat via the dialog; My Bookings shows the booking; cancel through the UI confirmation → booking cancelled; no failed requests.
+- HTTP checks: `GET /health` → 200 `{"status":"ok"}`; unauthenticated `GET /api/events` → 401; CORS preflight from the Vercel origin → 204 with `access-control-allow-origin` matching that origin; SPA deep link `/my-bookings` → 200 HTML; JS/CSS assets → 200 with correct content types.
+- Keep-alive: manual `keep-alive.yml` run 49110189258 succeeded in 8s; the schedule pings `/health` every 10 minutes when `BACKEND_URL` is set.
