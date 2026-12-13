@@ -170,6 +170,24 @@ jobs:
         run: npx --yes vercel@69 pull --yes --environment=production --token="$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      # A Sensitive Vercel env var pulls down as the literal "[SENSITIVE]" placeholder,
+      # which Vite would bake into the bundle. Set the API base URL explicitly from
+      # the public BACKEND_URL variable so the build never depends on that value.
+      - name: Set the API base URL for the build
+        env:
+          BACKEND_URL: ${{ vars.BACKEND_URL }}
+        run: |
+          if [ -z "$BACKEND_URL" ]; then
+            echo "::error::BACKEND_URL is not set"
+            exit 1
+          fi
+          env_file=.vercel/.env.production.local
+          if grep -q '^VITE_API_BASE_URL=' "$env_file"; then
+            sed -i -E "s|^VITE_API_BASE_URL=.*|VITE_API_BASE_URL=\"${BACKEND_URL}/api\"|" "$env_file"
+          else
+            echo "VITE_API_BASE_URL=\"${BACKEND_URL}/api\"" >> "$env_file"
+          fi
+          grep -Fq "VITE_API_BASE_URL=\"${BACKEND_URL}/api\"" "$env_file"
       - name: Build production bundle
         run: npx --yes vercel@69 build --prod --token="$VERCEL_TOKEN"
         env:

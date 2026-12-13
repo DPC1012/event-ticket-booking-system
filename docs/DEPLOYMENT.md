@@ -60,7 +60,7 @@ If the pooled host is unreachable from Render, temporarily point runtime `DATABA
 
 1. Import this repository as a Vercel project.
 2. Set **Root Directory** to `frontend`. The framework preset should resolve to Vite; `frontend/vercel.json` pins the build command, `dist` output, and the SPA rewrite.
-3. Add the production environment variable `VITE_API_BASE_URL=https://<render-service>.onrender.com/api`. Vite bakes this in at build time, so changing it requires a new deployment.
+3. Add the production environment variable `VITE_API_BASE_URL=https://<render-service>.onrender.com/api`. Vite bakes this in at build time, so changing it requires a new deployment. Do not mark it Sensitive: `vercel pull` cannot download sensitive values and writes a `[SENSITIVE]` placeholder that Vite would bake into the bundle. The CI workflow rewrites this value from `BACKEND_URL` before building, so the bundle stays correct either way.
 4. Deploy once so the production domain exists, then set that domain as Render's `CORS_ORIGIN` and restart the backend.
 5. **Disconnect the Git integration** (Settings → Git → Disconnect). Vercel must not build on push; the gated workflow owns production. CLI deployments keep working after disconnecting.
 6. Copy **Project ID** and **Team ID** from Settings → General for the GitHub secrets below.
@@ -150,6 +150,7 @@ Use a temporary Playwright script for steps 1–5 if you want them automated; do
 |---|---|
 | First request takes 30–60 s | Render free service was asleep. Wait; the keep-alive workflow reduces this. |
 | Frontend calls `localhost:3000` | `VITE_API_BASE_URL` was missing at build time. Set it in Vercel production and redeploy. |
+| Bundle contains `[SENSITIVE]` / app fails with a network error | `VITE_API_BASE_URL` is marked Sensitive in Vercel, so `vercel pull` wrote a placeholder. The workflow rewrites it from `BACKEND_URL` before the build; also un-mark it Sensitive in the project settings. |
 | Browser shows a CORS error | `CORS_ORIGIN` must exactly match the Vercel origin (scheme + host, no trailing slash). Restart the backend after changing it. |
 | Deep link returns 404 | `frontend/vercel.json` is missing from the deployed root, or the Vercel Root Directory is not `frontend`. |
 | Render deploy fails on start | Read the deploy log. `prisma migrate deploy` must reach `DIRECT_URL`; the server must bind Render's `PORT`. |
