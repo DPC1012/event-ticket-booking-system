@@ -54,3 +54,34 @@ test('user journey: register, search, book, cancel, seats restored', async ({ pa
     .filter({ has: page.getByRole('heading', { name: 'E2E Summer Night' }) });
   await expect(restoredCard.getByText('40 seats left')).toBeVisible();
 });
+
+test('a refresh during a temporary API failure keeps the session', async ({ page }) => {
+  const suffix = Date.now();
+  const email = `e2e-refresh-${suffix}@test.dev`;
+
+  await page.goto('/register');
+  await page.getByLabel('Name', { exact: true }).fill('Refresh User');
+  await page.getByLabel('Email', { exact: true }).fill(email);
+  await page.getByLabel('Password', { exact: true }).fill('Password123!');
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await expect(page.getByRole('heading', { name: "What's on" })).toBeVisible();
+
+  // Simulate the transient Neon 500 that used to wipe the stored token.
+  await page.route('**/api/auth/me', (route) =>
+    route.fulfill({
+      status: 500,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        error: { code: 'INTERNAL_ERROR', message: 'Something went wrong' },
+      }),
+    }),
+  );
+
+  await page.reload();
+
+  await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: "What's on" })).toBeVisible();
+  expect(
+    await page.evaluate(() => Boolean(localStorage.getItem('turnstile.token'))),
+  ).toBe(true);
+});

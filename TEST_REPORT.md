@@ -16,9 +16,9 @@ Date: 13 December 2026
 | Backend unit/integration | `cd backend && npm run test:coverage` | **81 tests passed** (19 files) |
 | Backend coverage | (v8, `src/**`) | Lines **91.79%** (671/731), statements 91.79%, functions **98.41%** (62/63), branches **91.70%** (188/205) |
 | Backend lint / typecheck | `npm run lint`, `npm run typecheck` | Clean (0 errors) |
-| Frontend unit/integration | `cd frontend && npm test` | **48 tests passed** (11 files) |
+| Frontend unit/integration | `cd frontend && npm test` | **51 tests passed** (11 files) |
 | Frontend lint / typecheck / build | `npm run lint`, `npm run typecheck`, `npm run build` | Typecheck and production build clean; lint reports 4 warnings only (see below) |
-| E2E journeys | `cd frontend && npm run e2e` | **3 passed** (user booking/cancel, admin management, layout stability) |
+| E2E journeys | `cd frontend && npm run e2e` | **4 passed** (user booking/cancel, refresh resilience, admin management, layout stability) |
 | E2E screenshots | `npx playwright test e2e/screenshots.spec.ts` | **1 passed** (runs first, against the untouched seed, and produces the PNGs in `docs/screenshots/`) |
 
 ## What the backend suite covers
@@ -38,6 +38,7 @@ Lowest-coverage backend areas (honest gaps): `errorHandler.ts` (44% — generic 
 ## What the frontend suite covers
 
 - Auth pages (validation, server errors, session persistence), route guards, and admin redirect for non-admins.
+- Session restore: a cached user keeps the session alive when `/auth/me` fails with a network/500 error, a `401` clears the token and cached user, and the token is retained for a later retry when no user is cached.
 - Events dashboard: loading/empty/error states, debounced search and filters sent to the search endpoint, sold-out/started disabled states.
 - Booking dialog: quantity validation, live total, successful POST once, server-error state staying open, focus trap, Escape close, and focus return to the trigger (keyboard test).
 - My Bookings: confirmed/cancelled states, cancel confirmation, server-error state.
@@ -49,6 +50,7 @@ Frontend lint warnings (non-blocking, acknowledged): fast-refresh export warning
 ## E2E coverage
 
 - User journey: register → browse/search → book 2 tickets (total verified) → My Bookings → cancel → seats restored on the dashboard.
+- Refresh resilience: after registering, a reload with `/auth/me` forced to return `500` keeps the user signed in and the token stored (the old behaviour signed them out permanently).
 - Admin journey: sign in → create event → add 10 seats → edit name → book a seat → delete attempt blocked with the server's 409 message → create a second event → delete it successfully.
 - Layout stability: an empty tickets page (no scrollbar) and the events page (scrolling) keep the same viewport width and header position; Chromium is launched without Playwright's `--hide-scrollbars` so real scrollbar geometry is exercised.
 - Screenshots spec regenerates every image in `docs/screenshots/` from the seeded stack. It runs in its own Playwright project before the journey specs, so documentation images never contain events or bookings created by other tests.

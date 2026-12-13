@@ -4,13 +4,36 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react'
-import { apiFetch } from '../api/client'
+import { ApiError, apiFetch } from '../api/client'
 import type { AuthResponse, User } from '../api/types'
 
 const TOKEN_KEY = 'turnstile.token'
+const USER_KEY = 'turnstile.user'
+
+function readCachedUser(): User | null {
+  const raw = localStorage.getItem(USER_KEY)
+
+  if (!raw) return null
+
+  try {
+    return JSON.parse(raw) as User
+  } catch {
+    localStorage.removeItem(USER_KEY)
+    return null
+  }
+}
+
+function storeUser(user: User | null) {
+  if (user) {
+    localStorage.setItem(USER_KEY, JSON.stringify(user))
+  } else {
+    localStorage.removeItem(USER_KEY)
+  }
+}
 
 export type AuthStatus = 'loading' | 'authenticated' | 'anonymous'
 
@@ -27,17 +50,21 @@ const AuthContext = createContext<AuthContextValue | null>(null)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(() => localStorage.getItem(TOKEN_KEY))
-  const [user, setUser] = useState<User | null>(null)
+  const [user, setUser] = useState<User | null>(() => (token ? readCachedUser() : null))
   const [status, setStatus] = useState<AuthStatus>(token ? 'loading' : 'anonymous')
+  const skipNextRevalidation = useRef(false)
 
   useEffect(() => {
     if (!token) {
       setUser(null)
       setStatus('anonymous')
+      storeUser(null)
       return
     }
 
-    if (user) {
+    // A session just created by login/register is already trusted.
+    if (skipNextRevalidation.current) {
+      skipNextRevalidation.current = false
       return
     }
 
@@ -46,24 +73,44 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     apiFetch<{ user: User }>('/auth/me', {}, token)
       .then(({ user: currentUser }) => {
         if (cancelled) return
+        storeUser(currentUser)
         setUser(currentUser)
         setStatus('authenticated')
       })
-      .catch(() => {
+      .catch((error: unknown) => {
         if (cancelled) return
-        localStorage.removeItem(TOKEN_KEY)
-        setToken(null)
-        setUser(null)
-        setStatus('anonymous')
+
+        // Only the server rejecting the token ends the session.
+        if (error instanceof ApiError && error.status === 401) {
+          localStorage.removeItem(TOKEN_KEY)
+          storeUser(null)
+          setToken(null)
+          setUser(null)
+          setStatus('anonymous')
+          return
+        }
+
+        // Network/5xx: a cached user keeps the session alive; otherwise keep
+        // the token so the next load can retry when the API recovers.
+        const cachedUser = readCachedUser()
+
+        if (cachedUser) {
+          setUser(cachedUser)
+          setStatus('authenticated')
+        } else {
+          setStatus('anonymous')
+        }
       })
 
     return () => {
       cancelled = true
     }
-  }, [token, user])
+  }, [token])
 
   const applySession = useCallback((session: AuthResponse) => {
+    skipNextRevalidation.current = true
     localStorage.setItem(TOKEN_KEY, session.token)
+    storeUser(session.user)
     setToken(session.token)
     setUser(session.user)
     setStatus('authenticated')
@@ -92,7 +139,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   )
 
   const logout = useCallback(() => {
+    skipNextRevalidation.current = false
     localStorage.removeItem(TOKEN_KEY)
+    storeUser(null)
     setToken(null)
     setUser(null)
     setStatus('anonymous')

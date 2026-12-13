@@ -61,6 +61,70 @@ describe('ProtectedRoute', () => {
   })
 })
 
+describe('session restore', () => {
+  function renderBookings() {
+    return render(
+      <MemoryRouter initialEntries={['/bookings']}>
+        <AuthProvider>
+          <Routes>
+            <Route path="/login" element={<p>Sign in screen</p>} />
+            <Route element={<ProtectedRoute />}>
+              <Route path="/bookings" element={<p>Your tickets screen</p>} />
+            </Route>
+          </Routes>
+        </AuthProvider>
+      </MemoryRouter>,
+    )
+  }
+
+  it('keeps the session when revalidation fails with a server error', async () => {
+    localStorage.setItem('turnstile.token', 'stored-token')
+    localStorage.setItem('turnstile.user', JSON.stringify(makeUser('USER')))
+    server.use(
+      http.get('*/api/auth/me', () =>
+        HttpResponse.json(
+          { error: { code: 'INTERNAL_ERROR', message: 'Something went wrong' } },
+          { status: 500 },
+        ),
+      ),
+    )
+
+    renderBookings()
+
+    expect(await screen.findByText('Your tickets screen')).toBeInTheDocument()
+    expect(localStorage.getItem('turnstile.token')).toBe('stored-token')
+    expect(localStorage.getItem('turnstile.user')).not.toBeNull()
+  })
+
+  it('clears the session when the server rejects the token', async () => {
+    localStorage.setItem('turnstile.token', 'stored-token')
+    localStorage.setItem('turnstile.user', JSON.stringify(makeUser('USER')))
+
+    renderBookings()
+
+    expect(await screen.findByText('Sign in screen')).toBeInTheDocument()
+    expect(localStorage.getItem('turnstile.token')).toBeNull()
+    expect(localStorage.getItem('turnstile.user')).toBeNull()
+  })
+
+  it('keeps the token for a later retry when revalidation fails without a cached user', async () => {
+    localStorage.setItem('turnstile.token', 'stored-token')
+    server.use(
+      http.get('*/api/auth/me', () =>
+        HttpResponse.json(
+          { error: { code: 'INTERNAL_ERROR', message: 'Something went wrong' } },
+          { status: 500 },
+        ),
+      ),
+    )
+
+    renderBookings()
+
+    expect(await screen.findByText('Sign in screen')).toBeInTheDocument()
+    expect(localStorage.getItem('turnstile.token')).toBe('stored-token')
+  })
+})
+
 describe('AdminRoute', () => {
   function renderAdminRoute() {
     return render(

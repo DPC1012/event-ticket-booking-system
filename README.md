@@ -90,7 +90,7 @@ npm test               # Vitest + Supertest integration suite (81 tests)
 npm run test:coverage  # same suite with v8 coverage
 
 cd ../frontend
-npm test               # Vitest + Testing Library + axe (48 tests)
+npm test               # Vitest + Testing Library + axe (51 tests)
 npm run e2e            # Playwright: starts its own seeded backend (:3001) + frontend (:5173)
 ```
 
