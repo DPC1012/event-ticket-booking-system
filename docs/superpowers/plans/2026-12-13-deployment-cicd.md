@@ -56,7 +56,7 @@ services:
     region: singapore
     plan: free
     autoDeployTrigger: off
-    buildCommand: npm ci && npx prisma generate && npm run build
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
     startCommand: npx prisma migrate deploy && node dist/server.js
     initialDeployHook: npm run seed:admin
     healthCheckPath: /health

@@ -83,12 +83,12 @@ GitHub
 
 1. **`render.yaml`** (new, repository root): Render Blueprint for one free Node web service.
    - `name: incubyte-events-api`, `runtime: node`, `rootDir: backend`, `region: singapore` (closest to the Neon `ap-southeast-1` database), `plan: free`, `autoDeployTrigger: off` (the current field; `autoDeploy: false` is deprecated).
-   - `buildCommand: npm ci && npx prisma generate && npm run build`
+   - `buildCommand: npm ci --include=dev && npx prisma generate && npm run build` (`--include=dev` is required because the service sets `NODE_ENV=production`, which makes npm omit devDependencies; TypeScript needs `@types/node` and the runtime needs the Prisma CLI and `tsx`).
    - `startCommand: npx prisma migrate deploy && node dist/server.js`
    - `initialDeployHook: npm run seed:admin` (runs once after the first successful deploy, with the service's env vars, so the admin exists without exposing database credentials locally).
    - `healthCheckPath: /health`
    - Env: `NODE_ENV=production`, `NODE_VERSION=24`, `BCRYPT_ROUNDS=12`, `ADMIN_NAME=Admin`; `DATABASE_URL`, `DIRECT_URL`, `CORS_ORIGIN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` with `sync: false`; `JWT_SECRET` with `generateValue: true` (Render generates a base64 256-bit value).
-   - Render installs build dependencies (including the `prisma` CLI and `tsx`), so the start command can run migrations and the seed script remains runnable. `prisma migrate deploy` runs on every boot; the seed does not.
+   - `npm ci --include=dev` keeps the `prisma` CLI and `tsx` installed for the start command and the seed, so migrations run on boot and the seed script remains runnable. `prisma migrate deploy` runs on every boot; the seed does not.
 
 2. **`frontend/vercel.json`** (new): SPA fallback using the documented Vite/SPA rewrite: `rewrites: [{ "source": "/(.*)", "destination": "/index.html" }]`. Static assets continue to be served before the rewrite.
 
