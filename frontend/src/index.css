@@ -15,6 +15,12 @@
 @layer base {
   html {
     background-color: var(--color-paper);
+    /* Reserve the scrollbar on every page. Without this, moving from a short
+       page (e.g. empty tickets) to a scrolling one (What's on) shrinks the
+       viewport by the scrollbar width and nudges centred content sideways.
+       scrollbar-gutter: stable is not honoured on the root until the page
+       actually scrolls, so an explicit scroll container is used. */
+    overflow-y: scroll;
   }
 
   body {

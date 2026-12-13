@@ -14,8 +14,17 @@ export default defineConfig({
   },
   projects: [
     {
-      name: 'chromium',
+      // Capture documentation screenshots against the pristine seed, before
+      // the journey specs add bookings and events to the shared database.
+      name: 'screenshots',
+      testMatch: /screenshots\.spec\.ts/,
       use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'chromium',
+      testMatch: /(admin-journey|user-journey|layout-stability)\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'] },
+      dependencies: ['screenshots'],
     },
   ],
   webServer: [

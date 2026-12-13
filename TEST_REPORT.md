@@ -1,6 +1,6 @@
 # Test Report — Event Ticket Booking System
 
-Date: 12 December 2026
+Date: 13 December 2026
 
 ## Environment
 
@@ -18,8 +18,8 @@ Date: 12 December 2026
 | Backend lint / typecheck | `npm run lint`, `npm run typecheck` | Clean (0 errors) |
 | Frontend unit/integration | `cd frontend && npm test` | **48 tests passed** (11 files) |
 | Frontend lint / typecheck / build | `npm run lint`, `npm run typecheck`, `npm run build` | Typecheck and production build clean; lint reports 4 warnings only (see below) |
-| E2E journeys | `cd frontend && npm run e2e` | **2 passed** (user booking/cancel journey, admin management journey) |
-| E2E screenshots | `npx playwright test e2e/screenshots.spec.ts` | **1 passed** (produces the PNGs in `docs/screenshots/`) |
+| E2E journeys | `cd frontend && npm run e2e` | **3 passed** (user booking/cancel, admin management, layout stability) |
+| E2E screenshots | `npx playwright test e2e/screenshots.spec.ts` | **1 passed** (runs first, against the untouched seed, and produces the PNGs in `docs/screenshots/`) |
 
 ## What the backend suite covers
 
@@ -50,7 +50,8 @@ Frontend lint warnings (non-blocking, acknowledged): fast-refresh export warning
 
 - User journey: register → browse/search → book 2 tickets (total verified) → My Bookings → cancel → seats restored on the dashboard.
 - Admin journey: sign in → create event → add 10 seats → edit name → book a seat → delete attempt blocked with the server's 409 message → create a second event → delete it successfully.
-- Screenshots spec regenerates every image in `docs/screenshots/` from the seeded stack.
+- Layout stability: an empty tickets page (no scrollbar) and the events page (scrolling) keep the same viewport width and header position; Chromium is launched without Playwright's `--hide-scrollbars` so real scrollbar geometry is exercised.
+- Screenshots spec regenerates every image in `docs/screenshots/` from the seeded stack. It runs in its own Playwright project before the journey specs, so documentation images never contain events or bookings created by other tests.
 
 ## Not covered / limitations
 
@@ -58,5 +59,5 @@ Frontend lint warnings (non-blocking, acknowledged): fast-refresh export warning
 - Backend tests run against a local Docker PostgreSQL, not the hosted Neon database; migrations are applied per run with `prisma migrate deploy`.
 - Frontend code coverage is not gated; backend coverage is reported but not threshold-enforced in CI.
 - Accessibility contrast is checked by token review, not by axe in a real browser (jsdom cannot compute contrast reliably).
-- CI (`.github/workflows/ci.yml`) was validated locally (YAML lint plus the same commands); it has not yet run on GitHub because the repository has no remote configured in this workspace.
+- CI (`.github/workflows/ci.yml`) runs on GitHub Actions for every push to `main` (backend, frontend, and E2E jobs).
 - Concurrency is proven with 20 parallel requests locally, not load-tested at scale.
