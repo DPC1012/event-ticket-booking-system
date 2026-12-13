@@ -173,7 +173,7 @@ Captured from the seeded E2E stack (`frontend/e2e/screenshots.spec.ts` regenerat
 - No payments, email notifications, or assigned-seat selection — bookings reserve a quantity of seats, per the assessment scope.
 - Tests run against a local Docker PostgreSQL (migrations applied each run); the hosted database is a development configuration, not a test target.
 - Accessibility contrast was reviewed by token choice and axe checks (contrast excluded under jsdom); there is no browser-based contrast automation.
-- The optional live deployment (brownie points) is not included; the E2E stack is the reproducible demo environment.
+- The live deployment linked above is the optional brownie-points extra; the seeded E2E stack remains the fully reproducible demo environment (same journeys, deterministic data).
 
 ## My AI Usage
 
