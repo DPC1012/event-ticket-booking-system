@@ -80,6 +80,11 @@ npm install
 npm run dev            # http://localhost:5173
 ```
 
+## Deployment
+
+The app is deployable on free tiers: React on Vercel, Express on Render, PostgreSQL on Neon.
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the full setup, CI/CD gate, and verification steps.
+
 ## Running the tests
 
 ```bash
